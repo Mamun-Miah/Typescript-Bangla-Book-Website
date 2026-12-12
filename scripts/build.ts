@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import QRCode from "qrcode";
 import { join } from "node:path";
 
@@ -41,11 +41,16 @@ const [repoOwner, repoName] = repoSlug.split("/");
 const isUserPage = repoName.toLowerCase() === `${repoOwner.toLowerCase()}.github.io`;
 const isGitHubActions = process.env.GITHUB_ACTIONS === "true";
 
-const defaultSiteUrl = `https://${repoOwner.toLowerCase()}.github.io${isUserPage ? "/" : `/${repoName}/`}`;
+const cnamePath = join(ROOT, "CNAME");
+const customDomain = existsSync(cnamePath) ? readFileSync(cnamePath, "utf8").trim() : "";
+const defaultSiteUrl = customDomain
+  ? `https://${customDomain}/`
+  : `https://${repoOwner.toLowerCase()}.github.io${isUserPage ? "/" : `/${repoName}/`}`;
 const rawSiteUrl = (process.env.SITE_URL || config.siteUrl || defaultSiteUrl).trim();
 const siteUrl = rawSiteUrl.endsWith("/") ? rawSiteUrl : `${rawSiteUrl}/`;
 
-const rawBasePath = (process.env.SITE_BASE_PATH || config.basePath || (isGitHubActions && !isUserPage ? `/${repoName}/` : "/")).trim();
+const defaultBasePath = customDomain ? "/" : isGitHubActions && !isUserPage ? `/${repoName}/` : "/";
+const rawBasePath = (process.env.SITE_BASE_PATH || config.basePath || defaultBasePath).trim();
 const baseClean = rawBasePath.replace(/^\/+|\/+$/g, "");
 const basePath = baseClean ? `/${baseClean}/` : "/";
 
@@ -1204,6 +1209,7 @@ function build() {
   write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${url("sitemap.xml")}\n`);
   write("manifest.webmanifest", manifest());
   write(".nojekyll", "");
+  if (customDomain) write("CNAME", `${customDomain}\n`);
 
   const pageCount = 7 + lessons.length;
   console.log(`Built ${pageCount} HTML pages + sitemap, robots, search index and manifest.`);
