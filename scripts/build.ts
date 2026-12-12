@@ -429,8 +429,11 @@ function page(options: PageOptions): string {
   <meta name="twitter:title" content="${esc(options.title)}">
   <meta name="twitter:description" content="${esc(options.description)}">
   <meta name="twitter:image" content="${esc(image)}">
-  <link rel="icon" type="image/png" href="${pageHref("assets/images/favicon.png")}">
-  <link rel="apple-touch-icon" href="${pageHref("assets/images/book-icon.png")}">
+  <link rel="icon" href="${pageHref("favicon.ico")}" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="${pageHref("assets/images/favicon-16x16.png")}">
+  <link rel="icon" type="image/png" sizes="32x32" href="${pageHref("assets/images/favicon-32x32.png")}">
+  <link rel="icon" type="image/png" sizes="48x48" href="${pageHref("assets/images/favicon-48x48.png")}">
+  <link rel="apple-touch-icon" sizes="180x180" href="${pageHref("assets/images/apple-touch-icon.png")}">
   <link rel="manifest" href="${pageHref("manifest.webmanifest")}">
   <link rel="stylesheet" href="${pageHref("assets/site.css")}">
   <meta name="tsb-base" content="${esc(basePath)}">
@@ -1162,14 +1165,20 @@ function manifest(): string {
     theme_color: config.themeColor,
     icons: [
       {
-        src: href("assets/images/book-icon.png"),
-        sizes: "1024x1024",
+        src: href("assets/images/icon-192.png"),
+        sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: href("assets/images/book-symbol.png"),
-        sizes: "1024x1024",
+        src: href("assets/images/icon-512.png"),
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: href("assets/images/icon-512.png"),
+        sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
       },
@@ -1193,6 +1202,7 @@ function build() {
   cpSync(join(ROOT, "assets"), join(DIST, "assets"), { recursive: true });
   cpSync(join(ROOT, "static", "site.css"), join(DIST, "assets", "site.css"));
   cpSync(join(ROOT, "static", "site.js"), join(DIST, "assets", "site.js"));
+  cpSync(join(ROOT, "favicon.ico"), join(DIST, "favicon.ico"));
   write("assets/images/play-store-qr.svg", playStoreQrSvg);
 
   write("index.html", homePage());

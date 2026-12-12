@@ -14,6 +14,7 @@ reference and policy page is pre-rendered as plain HTML for GitHub Pages.
 - Light/dark theme, reading-size control, reading progress, active table of contents
 - Copy buttons for every code block and native `<details>` solutions/quiz answers
 - Google Play download button and a build-generated QR code in the footer
+- Multi-size favicon set (ICO + PNG), Apple touch icon and PWA icons
 - No accounts, cookies, analytics, ads or external JavaScript
 
 ## Local development
