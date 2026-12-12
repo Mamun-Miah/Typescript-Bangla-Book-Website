@@ -13,6 +13,7 @@ reference and policy page is pre-rendered as plain HTML for GitHub Pages.
 - Client-side full-book search (`search/`), keyboard shortcut `/` or `Ctrl` + `K`
 - Light/dark theme, reading-size control, reading progress, active table of contents
 - Copy buttons for every code block and native `<details>` solutions/quiz answers
+- Google Play download button and a build-generated QR code in the footer
 - No accounts, cookies, analytics, ads or external JavaScript
 
 ## Local development
@@ -35,8 +36,10 @@ Update the lesson files, then rebuild:
 npm run build
 ```
 
-Site-wide details (title, author, email, repository, version, colors) are in
-`site.config.json`.
+Site-wide details (title, author, email, repository, version, colors and the
+Google Play URL) are in `site.config.json`. The footer QR code is generated at
+build time from `playStoreUrl`, so changing the store link updates both the
+button and the QR code.
 
 ## Deploy to GitHub Pages
 

@@ -16,5 +16,7 @@
   "targetAudience": "13+",
   "androidPackage": "com.typescriptbangla.book",
   "siteUrl": "",
-  "basePath": ""
+  "basePath": "",
+  "playStoreUrl": "https://play.google.com/store/apps/details?id=com.typescriptbangla.book",
+  "playStorePackage": "com.typescriptbangla.book"
 }

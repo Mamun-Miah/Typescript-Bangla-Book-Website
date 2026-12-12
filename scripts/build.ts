@@ -1,4 +1,5 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import QRCode from "qrcode";
 import { join } from "node:path";
 
 import { banglaNumber, bookParts, lessons, totalMinutes } from "../content/book";
@@ -23,6 +24,8 @@ type SiteConfig = {
   policyReviewedOn: string;
   targetAudience: string;
   androidPackage: string;
+  playStoreUrl: string;
+  playStorePackage: string;
   siteUrl: string;
   basePath: string;
 };
@@ -50,6 +53,14 @@ const url = (path = "") => `${siteUrl}${path.replace(/^\/+/, "")}`;
 const href = (path = "") => `${basePath}${path.replace(/^\/+/, "")}`;
 
 const today = new Date().toISOString().slice(0, 10);
+
+const playStoreQrSvg = await QRCode.toString(config.playStoreUrl, {
+  type: "svg",
+  margin: 4,
+  width: 160,
+  errorCorrectionLevel: "Q",
+  color: { dark: "#253B2F", light: "#FFFFFF" },
+});
 
 /* ------------------------- publication/legal --------------------- */
 
@@ -202,7 +213,7 @@ function renderCode(block: Extract<LessonBlock, { kind: "code" }>): string {
   const lines = block.code.replace(/\s+$/, "").split("\n");
   const id = `code-${++codeId}`;
   const body = lines
-    .map((line) => `<span class="code-line"><span class="lc">${line ? highlightLine(line, syntax) : " "}</span></span>`)
+    .map((line) => `<span class="code-line"><span class="lc">${line ? highlightLine(line, syntax) : ""}</span></span>`)
     .join("");
   return `<div class="code-block">
   <div class="code-head">
@@ -333,6 +344,23 @@ function siteFooter(): string {
       <a href="${pageHref("licenses/")}">লাইসেন্স</a>
       <a href="${esc(config.sourceRepository)}" target="_blank" rel="noopener noreferrer">সোর্স কোড</a>
     </nav>
+    <div class="footer-app">
+      <div class="footer-app-copy">
+        <span class="footer-app-kicker">ANDROID APP</span>
+        <span class="footer-app-title">বইটি এখন অ্যাপেও</span>
+        <span class="footer-app-sub">Google Play থেকে ডাউনলোড করে অফলাইনে পড়ুন।</span>
+      </div>
+      <div class="footer-app-actions">
+        <a class="play-link" href="${esc(config.playStoreUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Google Play থেকে ${esc(config.name)} অ্যাপ ডাউনলোড করুন">
+          <span class="play-icon" aria-hidden="true"><span></span></span>
+          <span class="play-link-copy"><span class="play-link-kicker">GET IT ON</span><span class="play-link-title">Google Play</span></span>
+        </a>
+        <a class="footer-qr" href="${esc(config.playStoreUrl)}" target="_blank" rel="noopener noreferrer" aria-label="QR স্ক্যান করে Google Play থেকে অ্যাপ ডাউনলোড করুন">
+          <img src="${pageHref("assets/images/play-store-qr.svg")}" width="96" height="96" alt="Google Play থেকে ${esc(config.name)} অ্যাপ ডাউনলোডের QR কোড" loading="lazy">
+          <span><strong>QR স্ক্যান করুন</strong><span>মোবাইল ক্যামেরা দিয়ে স্ক্যান করে অ্যাপ ইনস্টল করুন</span></span>
+        </a>
+      </div>
+    </div>
     <p class="footer-note">
       <span>© <span data-year>২০২৬</span> ${esc(config.author)} · স্বতন্ত্র শিক্ষামূলক প্রকল্প</span>
       <span>Microsoft বা TypeScript টিমের অফিসিয়াল প্রকাশনা নয়।</span>
@@ -537,6 +565,7 @@ function homePage(): string {
     author: { "@type": "Person", name: config.author },
     publisher: { "@type": "Person", name: config.author },
     url: siteUrl,
+    sameAs: [config.playStoreUrl],
     numberOfPages: lessons.length,
     hasPart: lessons.map((lesson, index) => ({
       "@type": "Chapter",
@@ -557,6 +586,22 @@ function homePage(): string {
       "query-input": "required name=search_term_string",
     },
   };
+  const appLd = {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: config.name,
+    description: config.description,
+    inLanguage: config.language,
+    operatingSystem: "Android",
+    applicationCategory: "EducationalApplication",
+    applicationSubCategory: "Programming",
+    installUrl: config.playStoreUrl,
+    downloadUrl: config.playStoreUrl,
+    softwareVersion: config.version,
+    author: { "@type": "Person", name: config.author },
+    publisher: { "@type": "Person", name: config.author },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "BDT" },
+  };
 
   return page({
     title: `${config.name} | ${config.tagline}`,
@@ -565,7 +610,7 @@ function homePage(): string {
     active: "home",
     bodyClass: "page-home",
     content,
-    jsonLd: [bookLd, websiteLd],
+    jsonLd: [bookLd, websiteLd, appLd],
     keywords: ["TypeScript বাংলা", "TypeScript বই", "বাংলায় TypeScript", "TypeScript tutorial Bangla", "JavaScript", "টাইপস্ক্রিপ্ট"],
   });
 }
@@ -1135,30 +1180,56 @@ function write(path: string, contents: string) {
   writeFileSync(full, contents, "utf8");
 }
 
-rmSync(DIST, { recursive: true, force: true });
-mkdirSync(DIST, { recursive: true });
+function build() {
+  codeId = 0;
+  rmSync(DIST, { recursive: true, force: true });
+  mkdirSync(DIST, { recursive: true });
 
-cpSync(join(ROOT, "assets"), join(DIST, "assets"), { recursive: true });
-cpSync(join(ROOT, "static", "site.css"), join(DIST, "assets", "site.css"));
-cpSync(join(ROOT, "static", "site.js"), join(DIST, "assets", "site.js"));
+  cpSync(join(ROOT, "assets"), join(DIST, "assets"), { recursive: true });
+  cpSync(join(ROOT, "static", "site.css"), join(DIST, "assets", "site.css"));
+  cpSync(join(ROOT, "static", "site.js"), join(DIST, "assets", "site.js"));
+  write("assets/images/play-store-qr.svg", playStoreQrSvg);
 
-write("index.html", homePage());
-write("lessons/index.html", lessonsIndexPage());
-for (const lesson of lessons) write(join(lessonPath(lesson), "index.html"), lessonPage(lesson));
-write("about/index.html", aboutPage());
-write("privacy/index.html", privacyPage());
-write("terms/index.html", termsPage());
-write("licenses/index.html", licensesPage());
-write("search/index.html", searchPage());
-write("404.html", notFoundPage());
-write("search-index.json", searchIndex());
-write("sitemap.xml", sitemap());
-write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${url("sitemap.xml")}\n`);
-write("manifest.webmanifest", manifest());
-write(".nojekyll", "");
+  write("index.html", homePage());
+  write("lessons/index.html", lessonsIndexPage());
+  for (const lesson of lessons) write(join(lessonPath(lesson), "index.html"), lessonPage(lesson));
+  write("about/index.html", aboutPage());
+  write("privacy/index.html", privacyPage());
+  write("terms/index.html", termsPage());
+  write("licenses/index.html", licensesPage());
+  write("search/index.html", searchPage());
+  write("404.html", notFoundPage());
+  write("search-index.json", searchIndex());
+  write("sitemap.xml", sitemap());
+  write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${url("sitemap.xml")}\n`);
+  write("manifest.webmanifest", manifest());
+  write(".nojekyll", "");
 
-const pageCount = 7 + lessons.length;
-console.log(`Built ${pageCount} HTML pages + sitemap, robots, search index and manifest.`);
-console.log(`Site URL : ${siteUrl}`);
-console.log(`Base path: ${basePath}`);
-console.log(`Output   : ${DIST}`);
+  const pageCount = 7 + lessons.length;
+  console.log(`Built ${pageCount} HTML pages + sitemap, robots, search index and manifest.`);
+  console.log(`Site URL : ${siteUrl}`);
+  console.log(`Base path: ${basePath}`);
+  console.log(`Output   : ${DIST}`);
+}
+
+build();
+
+if (process.argv.includes("--watch")) {
+  const { watch } = await import("node:fs");
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const rebuild = () => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
+      try { build(); } catch (error) { console.error(error); }
+    }, 150);
+  };
+  for (const target of [
+    join(ROOT, "content"),
+    join(ROOT, "static"),
+    join(ROOT, "assets"),
+    join(ROOT, "site.config.json"),
+  ]) {
+    watch(target, { recursive: true }, rebuild);
+  }
+  console.log("Watching content, static, assets and site.config.json for changes…");
+}
