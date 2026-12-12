@@ -303,7 +303,7 @@ function siteHeader(active?: string): string {
         <span class="brand-sub">${esc(config.tagline)}</span>
       </span>
     </a>
-    <nav class="site-nav" aria-label="প্রধান মেনু">${links}</nav>
+    <nav class="site-nav" id="site-nav" aria-label="প্রধান মেনু">${links}</nav>
     <div class="header-tools">
       <button class="icon-button" type="button" data-search-open aria-label="বইয়ের ভেতরে খুঁজুন" title="খুঁজুন ( / )">${icon("search")}</button>
       <button class="icon-button" type="button" data-theme-toggle aria-label="ডার্ক মোড চালু করুন" title="ডার্ক মোড" aria-pressed="false">${icon("sun", "theme-icon-sun")}${icon("moon", "theme-icon-moon")}</button>
@@ -390,6 +390,8 @@ function page(options: PageOptions): string {
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:image" content="${esc(image)}">
   <meta property="og:image:alt" content="${esc(config.name)} — ${esc(config.tagline)}">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(options.title)}">
   <meta name="twitter:description" content="${esc(options.description)}">

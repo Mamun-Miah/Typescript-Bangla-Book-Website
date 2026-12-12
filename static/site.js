@@ -265,6 +265,8 @@
 
   function openSearch() {
     if (!dialog) return;
+    document.body.removeAttribute("data-nav");
+    if (menuButton) menuButton.setAttribute("aria-expanded", "false");
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     loadIndex();
