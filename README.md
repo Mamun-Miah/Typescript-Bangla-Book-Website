@@ -6,14 +6,14 @@ JavaScript — no framework, no build step, no Node.js.
 
 ## Run it
 
-The whole site lives in [`docs/`](docs/) and uses only relative paths, so it
-works anywhere.
+The site is the repository root and uses only relative paths, so it works
+anywhere.
 
-- Open `docs/index.html` directly in a browser, or
+- Open `index.html` directly in a browser, or
 - Serve it with any static server:
 
 ```bash
-python3 -m http.server 4321 --directory docs
+python3 -m http.server 4321
 # http://localhost:4321
 ```
 
@@ -25,30 +25,32 @@ local files; double-clicking `index.html` still gives full navigation.
 
 1. Push this repository to GitHub.
 2. In **Settings → Pages**, set **Source** to **Deploy from a branch**.
-3. Choose the `main` branch and the `/docs` folder, then save.
+3. Choose the `main` branch and the `/ (root)` folder, then save.
 
-The included `docs/CNAME` and `docs/.nojekyll` are used automatically. For a
-different domain, edit `docs/CNAME`; for a project site without a custom domain,
-delete it.
+`CNAME` and `.nojekyll` at the root are used automatically. For a different
+domain, edit `CNAME`; for a project site without a custom domain, delete it.
 
 ## Structure
 
 | Path | Purpose |
 | --- | --- |
-| `docs/` | The complete pre-rendered site (47 pages + `404.html`) |
-| `docs/assets/` | CSS, JS, fonts and images |
-| `docs/search-index.json` | Client-side search data |
-| `docs/lesson/` | One folder per lesson |
-| `docs/sitemap.xml`, `docs/robots.txt` | SEO files |
-| `docs/manifest.webmanifest` | PWA manifest |
+| `index.html` | Home page |
+| `lesson/` | One folder per lesson (40 lessons) |
+| `lessons/` | Full table of contents |
+| `about/`, `privacy/`, `terms/`, `licenses/`, `search/` | Supporting pages |
+| `assets/` | CSS, JS, fonts and images |
+| `search-index.json` | Client-side search data |
+| `sitemap.xml`, `robots.txt` | SEO files |
+| `manifest.webmanifest` | PWA manifest |
+| `404.html` | Not-found page |
 
 ## Editing
 
-Edit the HTML/CSS/JS in `docs/` directly; it is the source of truth. Each lesson
-is `docs/lesson/<slug>/index.html`, and assets are shared from `docs/assets/`.
+Edit the HTML/CSS/JS directly; it is the source of truth. Each lesson is
+`lesson/<slug>/index.html`, and shared assets live in `assets/`.
 
 ## License
 
 The book content and code are provided for educational use. Bundled font and
-open-source notices are reproduced verbatim on the `docs/licenses/` page and in
-`LICENSE` / `docs/assets/fonts/*-OFL.txt`.
+open-source notices are reproduced verbatim on the `licenses/` page and in
+`LICENSE` / `assets/fonts/*-OFL.txt`.
