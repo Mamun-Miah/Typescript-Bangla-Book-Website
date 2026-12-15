@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){try{var t=localStorage.getItem('tsb-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var r=localStorage.getItem('tsb-reading');if(r==='large'||r==='xlarge')document.documentElement.dataset.reading=r;}catch(e){}})();</script>
+  <title>TypeScript পরিচিতি — শুরু করা | TypeScript বাংলা</title>
+  <meta name="description" content="পরিচিত JavaScript-এর সাথেই টাইপের নিরাপত্তা—কোড চালানোর আগেই ছোটখাটো ভুল ধরে ফেলার সহজ উপায়।">
+  <meta name="author" content="Mamun Miah">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="keywords" content="TypeScript পরিচিতি, শুরুর পাঠ, শুরু করা, TypeScript বাংলা, JavaScript ও TypeScript-এর সম্পর্ক সহজ ভাষায় বোঝা এবং ব্যাখ্যা করা।, কোড রান করার আগেই টাইপের সাহায্যে সাধারণ ভুল কীভাবে ধরা পড়ে তা দেখা।">
+  <link rel="canonical" href="https://typescript-bangla-book.mamundev.com/lesson/typescript-introduction/">
+  <link rel="alternate" hreflang="bn" href="https://typescript-bangla-book.mamundev.com/lesson/typescript-introduction/">
+  <link rel="alternate" hreflang="x-default" href="https://typescript-bangla-book.mamundev.com/lesson/typescript-introduction/">
+  <meta name="theme-color" content="#FAFBF8">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TypeScript বাংলা">
+  <meta property="og:locale" content="bn_BD">
+  <meta property="og:title" content="TypeScript পরিচিতি — শুরু করা | TypeScript বাংলা">
+  <meta property="og:description" content="পরিচিত JavaScript-এর সাথেই টাইপের নিরাপত্তা—কোড চালানোর আগেই ছোটখাটো ভুল ধরে ফেলার সহজ উপায়।">
+  <meta property="og:url" content="https://typescript-bangla-book.mamundev.com/lesson/typescript-introduction/">
+  <meta property="og:image" content="https://typescript-bangla-book.mamundev.com/assets/images/og-cover.jpg">
+  <meta property="og:image:alt" content="TypeScript বাংলা — শুরু থেকে দক্ষতার পথে">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TypeScript পরিচিতি — শুরু করা | TypeScript বাংলা">
+  <meta name="twitter:description" content="পরিচিত JavaScript-এর সাথেই টাইপের নিরাপত্তা—কোড চালানোর আগেই ছোটখাটো ভুল ধরে ফেলার সহজ উপায়।">
+  <meta name="twitter:image" content="https://typescript-bangla-book.mamundev.com/assets/images/og-cover.jpg">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/images/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../../assets/images/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <meta name="tsb-base" content="../../">
+  <meta name="tsb-search-index" content="../../search-index.json">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"TypeScript পরিচিতি","description":"পরিচিত JavaScript-এর সাথেই টাইপের নিরাপত্তা—কোড চালানোর আগেই ছোটখাটো ভুল ধরে ফেলার সহজ উপায়।","inLanguage":"bn","learningResourceType":"Lesson","educationalLevel":"শুরুর পাঠ","timeRequired":"PT12M","url":"https://typescript-bangla-book.mamundev.com/lesson/typescript-introduction/","mainEntityOfPage":"https://typescript-bangla-book.mamundev.com/lesson/typescript-introduction/","dateModified":"2026-12-12","author":{"@type":"Person","name":"Mamun Miah"},"publisher":{"@type":"Person","name":"Mamun Miah"},"isPartOf":{"@type":"Book","name":"TypeScript বাংলা","url":"https://typescript-bangla-book.mamundev.com/"},"teaches":["JavaScript ও TypeScript-এর সম্পর্ক সহজ ভাষায় বোঝা এবং ব্যাখ্যা করা।","কোড রান করার আগেই টাইপের সাহায্যে সাধারণ ভুল কীভাবে ধরা পড়ে তা দেখা।","TypeScript কীভাবে কম্পাইল হয়ে ব্রাউজার বা Node.js-এ চলে তা পরিষ্কারভাবে জানা।"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"প্রথম পাতা","item":"https://typescript-bangla-book.mamundev.com/"},{"@type":"ListItem","position":2,"name":"সব পাঠ","item":"https://typescript-bangla-book.mamundev.com/lessons/"},{"@type":"ListItem","position":3,"name":"TypeScript পরিচিতি","item":"https://typescript-bangla-book.mamundev.com/lesson/typescript-introduction/"}]}</script>
+</head>
+<body class="page-lesson">
+  <a class="skip-link" href="#main">মূল কন্টেন্টে যান</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span class="brand-copy">
+        <span class="brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="প্রধান মেনু"><a href="../../">বইয়ের শুরু</a><a href="../../lessons/" aria-current="page">সব পাঠ</a><a href="../../about/">পরিচিতি</a><a href="../../privacy/">গোপনীয়তা</a></nav>
+    <div class="header-tools">
+      <button class="icon-button" type="button" data-search-open aria-label="বইয়ের ভেতরে খুঁজুন" title="খুঁজুন ( / )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="ডার্ক মোড চালু করুন" title="ডার্ক মোড" aria-pressed="false"><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+      <button class="icon-button" type="button" data-reading-toggle aria-label="লেখার আকার বদলান" title="লেখার আকার"><span class="font-icon" aria-hidden="true">Aa</span></button>
+      <button class="icon-button menu-button" type="button" data-menu-toggle aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+  <main id="main">
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="lesson-shell">
+    <aside class="book-sidebar" aria-label="বইয়ের সূচিপত্র"><div class="sidebar-brand">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span>
+        <span class="sidebar-brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="sidebar-brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+  </div>
+  <button class="sidebar-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>পাঠ খুঁজুন…</span><kbd>/</kbd></button>
+  <div class="sidebar-label">সূচিপত্র <span>৪০টি পাঠ</span></div>
+  <ul class="chapter-nav">
+    <li>
+        <details open>
+          <summary><span class="pnum">01</span><span class="ptitle">শুরু করা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typescript-introduction/" aria-current="page"><span class="n">01</span><span>TypeScript পরিচিতি</span></a></li><li><a href="../../lesson/development-setup/"><span class="n">02</span><span>কাজের পরিবেশ তৈরি ও প্রথম প্রোগ্রাম</span></a></li><li><a href="../../lesson/javascript-foundations/"><span class="n">03</span><span>JavaScript-এর জরুরি ভিত্তি</span></a></li><li><a href="../../lesson/primitive-types/"><span class="n">04</span><span>মৌলিক টাইপ (Primitives) ও ইনফারেন্স</span></a></li><li><a href="../../lesson/arrays-tuples/"><span class="n">05</span><span>Array ও Tuple</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">02</span><span class="ptitle">টাইপের ভাষা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/objects-interfaces/"><span class="n">06</span><span>Object ও Interface</span></a></li><li><a href="../../lesson/aliases-unions/"><span class="n">07</span><span>Type Alias, Union ও Intersection</span></a></li><li><a href="../../lesson/literals-enums/"><span class="n">08</span><span>Literal Types, as const ও Enum</span></a></li><li><a href="../../lesson/null-unknown-never/"><span class="n">09</span><span>null, unknown, any ও never</span></a></li><li><a href="../../lesson/narrowing-guards/"><span class="n">10</span><span>Narrowing ও Type Guard</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">03</span><span class="ptitle">ফাংশন ও মডেলিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typed-functions/"><span class="n">11</span><span>টাইপ-নিরাপদ ফাংশন (Typed Functions)</span></a></li><li><a href="../../lesson/function-overloads/"><span class="n">12</span><span>Function Overloads ও Call Signatures</span></a></li><li><a href="../../lesson/classes-oop/"><span class="n">13</span><span>Class ও Object-Oriented Design</span></a></li><li><a href="../../lesson/structural-typing/"><span class="n">14</span><span>Structural Typing ও Variance</span></a></li><li><a href="../../lesson/discriminated-unions/"><span class="n">15</span><span>Discriminated Union ও State Modeling</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">04</span><span class="ptitle">জেনেরিকের শক্তি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/generics-fundamentals/"><span class="n">16</span><span>Generic-এর মূল ধারণা</span></a></li><li><a href="../../lesson/generic-constraints/"><span class="n">17</span><span>Generic Constraint ও সূক্ষ্ম Inference</span></a></li><li><a href="../../lesson/keyof-typeof/"><span class="n">18</span><span>keyof, typeof ও Indexed Access Type</span></a></li><li><a href="../../lesson/mapped-utility-types/"><span class="n">19</span><span>Mapped Type ও Built-in Utility Types</span></a></li><li><a href="../../lesson/conditional-infer/"><span class="n">20</span><span>Conditional Type ও infer</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">05</span><span class="ptitle">টাইপ ইঞ্জিনিয়ারিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/template-literal-types/"><span class="n">21</span><span>Template Literal Type ও Key Remapping</span></a></li><li><a href="../../lesson/advanced-type-patterns/"><span class="n">22</span><span>Recursive Type ও Branded Type</span></a></li><li><a href="../../lesson/modules-declarations/"><span class="n">23</span><span>Module ও Declaration File (.d.ts)</span></a></li><li><a href="../../lesson/tsconfig-tooling/"><span class="n">24</span><span>tsconfig ও আধুনিক Tooling</span></a></li><li><a href="../../lesson/library-authoring/"><span class="n">25</span><span>টাইপ-নিরাপদ Library ও Package Design</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">06</span><span class="ptitle">রানটাইম ও ডেটা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/promises-async/"><span class="n">26</span><span>Promise ও async/await</span></a></li><li><a href="../../lesson/errors-result/"><span class="n">27</span><span>Error Handling ও Result Pattern</span></a></li><li><a href="../../lesson/runtime-validation/"><span class="n">28</span><span>Runtime Validation ও Data Parsing</span></a></li><li><a href="../../lesson/typed-api-client/"><span class="n">29</span><span>টাইপ-নিরাপদ API Client তৈরি</span></a></li><li><a href="../../lesson/collections-immutability/"><span class="n">30</span><span>Collection ও Immutability</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">07</span><span class="ptitle">প্রোডাকশন প্রস্তুতি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/react-typescript/"><span class="n">31</span><span>React ও TypeScript</span></a></li><li><a href="../../lesson/node-typescript/"><span class="n">32</span><span>Node.js ও TypeScript</span></a></li><li><a href="../../lesson/testing-types/"><span class="n">33</span><span>Runtime Test ও Type Test</span></a></li><li><a href="../../lesson/migration-debugging/"><span class="n">34</span><span>Migration ও Type Error Debugging</span></a></li><li><a href="../../lesson/performance-security/"><span class="n">35</span><span>Performance ও Security</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">08</span><span class="ptitle">প্রজেক্ট ও পরের ধাপ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/project-task-manager/"><span class="n">36</span><span>প্রজেক্ট: Typed Task Manager</span></a></li><li><a href="../../lesson/project-rest-api/"><span class="n">37</span><span>প্রজেক্ট: Validated REST API</span></a></li><li><a href="../../lesson/project-typed-library/"><span class="n">38</span><span>প্রজেক্ট: নিজের Typed Library</span></a></li><li><a href="../../lesson/expert-patterns/"><span class="n">39</span><span>Expert Pattern ও Code Review</span></a></li><li><a href="../../lesson/roadmap-reference/"><span class="n">40</span><span>শেখার রোডম্যাপ ও Quick Reference</span></a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+  <div class="sidebar-footer">পড়ুন। লিখুন। বুঝুন। <a href="../../lessons/">সব পাঠ এক পাতায়</a>।</div></aside>
+    <div>
+      <details class="mobile-toc"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>সূচিপত্র ও অন্য পাঠ</summary><div class="toc-panel"><div class="sidebar-brand">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span>
+        <span class="sidebar-brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="sidebar-brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+  </div>
+  <button class="sidebar-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>পাঠ খুঁজুন…</span><kbd>/</kbd></button>
+  <div class="sidebar-label">সূচিপত্র <span>৪০টি পাঠ</span></div>
+  <ul class="chapter-nav">
+    <li>
+        <details open>
+          <summary><span class="pnum">01</span><span class="ptitle">শুরু করা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typescript-introduction/" aria-current="page"><span class="n">01</span><span>TypeScript পরিচিতি</span></a></li><li><a href="../../lesson/development-setup/"><span class="n">02</span><span>কাজের পরিবেশ তৈরি ও প্রথম প্রোগ্রাম</span></a></li><li><a href="../../lesson/javascript-foundations/"><span class="n">03</span><span>JavaScript-এর জরুরি ভিত্তি</span></a></li><li><a href="../../lesson/primitive-types/"><span class="n">04</span><span>মৌলিক টাইপ (Primitives) ও ইনফারেন্স</span></a></li><li><a href="../../lesson/arrays-tuples/"><span class="n">05</span><span>Array ও Tuple</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">02</span><span class="ptitle">টাইপের ভাষা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/objects-interfaces/"><span class="n">06</span><span>Object ও Interface</span></a></li><li><a href="../../lesson/aliases-unions/"><span class="n">07</span><span>Type Alias, Union ও Intersection</span></a></li><li><a href="../../lesson/literals-enums/"><span class="n">08</span><span>Literal Types, as const ও Enum</span></a></li><li><a href="../../lesson/null-unknown-never/"><span class="n">09</span><span>null, unknown, any ও never</span></a></li><li><a href="../../lesson/narrowing-guards/"><span class="n">10</span><span>Narrowing ও Type Guard</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">03</span><span class="ptitle">ফাংশন ও মডেলিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typed-functions/"><span class="n">11</span><span>টাইপ-নিরাপদ ফাংশন (Typed Functions)</span></a></li><li><a href="../../lesson/function-overloads/"><span class="n">12</span><span>Function Overloads ও Call Signatures</span></a></li><li><a href="../../lesson/classes-oop/"><span class="n">13</span><span>Class ও Object-Oriented Design</span></a></li><li><a href="../../lesson/structural-typing/"><span class="n">14</span><span>Structural Typing ও Variance</span></a></li><li><a href="../../lesson/discriminated-unions/"><span class="n">15</span><span>Discriminated Union ও State Modeling</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">04</span><span class="ptitle">জেনেরিকের শক্তি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/generics-fundamentals/"><span class="n">16</span><span>Generic-এর মূল ধারণা</span></a></li><li><a href="../../lesson/generic-constraints/"><span class="n">17</span><span>Generic Constraint ও সূক্ষ্ম Inference</span></a></li><li><a href="../../lesson/keyof-typeof/"><span class="n">18</span><span>keyof, typeof ও Indexed Access Type</span></a></li><li><a href="../../lesson/mapped-utility-types/"><span class="n">19</span><span>Mapped Type ও Built-in Utility Types</span></a></li><li><a href="../../lesson/conditional-infer/"><span class="n">20</span><span>Conditional Type ও infer</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">05</span><span class="ptitle">টাইপ ইঞ্জিনিয়ারিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/template-literal-types/"><span class="n">21</span><span>Template Literal Type ও Key Remapping</span></a></li><li><a href="../../lesson/advanced-type-patterns/"><span class="n">22</span><span>Recursive Type ও Branded Type</span></a></li><li><a href="../../lesson/modules-declarations/"><span class="n">23</span><span>Module ও Declaration File (.d.ts)</span></a></li><li><a href="../../lesson/tsconfig-tooling/"><span class="n">24</span><span>tsconfig ও আধুনিক Tooling</span></a></li><li><a href="../../lesson/library-authoring/"><span class="n">25</span><span>টাইপ-নিরাপদ Library ও Package Design</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">06</span><span class="ptitle">রানটাইম ও ডেটা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/promises-async/"><span class="n">26</span><span>Promise ও async/await</span></a></li><li><a href="../../lesson/errors-result/"><span class="n">27</span><span>Error Handling ও Result Pattern</span></a></li><li><a href="../../lesson/runtime-validation/"><span class="n">28</span><span>Runtime Validation ও Data Parsing</span></a></li><li><a href="../../lesson/typed-api-client/"><span class="n">29</span><span>টাইপ-নিরাপদ API Client তৈরি</span></a></li><li><a href="../../lesson/collections-immutability/"><span class="n">30</span><span>Collection ও Immutability</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">07</span><span class="ptitle">প্রোডাকশন প্রস্তুতি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/react-typescript/"><span class="n">31</span><span>React ও TypeScript</span></a></li><li><a href="../../lesson/node-typescript/"><span class="n">32</span><span>Node.js ও TypeScript</span></a></li><li><a href="../../lesson/testing-types/"><span class="n">33</span><span>Runtime Test ও Type Test</span></a></li><li><a href="../../lesson/migration-debugging/"><span class="n">34</span><span>Migration ও Type Error Debugging</span></a></li><li><a href="../../lesson/performance-security/"><span class="n">35</span><span>Performance ও Security</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">08</span><span class="ptitle">প্রজেক্ট ও পরের ধাপ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/project-task-manager/"><span class="n">36</span><span>প্রজেক্ট: Typed Task Manager</span></a></li><li><a href="../../lesson/project-rest-api/"><span class="n">37</span><span>প্রজেক্ট: Validated REST API</span></a></li><li><a href="../../lesson/project-typed-library/"><span class="n">38</span><span>প্রজেক্ট: নিজের Typed Library</span></a></li><li><a href="../../lesson/expert-patterns/"><span class="n">39</span><span>Expert Pattern ও Code Review</span></a></li><li><a href="../../lesson/roadmap-reference/"><span class="n">40</span><span>শেখার রোডম্যাপ ও Quick Reference</span></a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+  <div class="sidebar-footer">পড়ুন। লিখুন। বুঝুন। <a href="../../lessons/">সব পাঠ এক পাতায়</a>।</div></div></details>
+      <article class="article" data-article>
+    <div class="breadcrumb">
+      <a href="../../">বই</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+      <a href="../../lessons/">শুরু করা</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+      <span aria-current="page">পাঠ ১</span>
+    </div>
+    <header class="lesson-hero">
+      <span class="lesson-level"><span class="dot"></span>শুরুর পাঠ<span class="sep">/</span><span class="part-label">পর্ব ০১ · শুরু করা</span></span>
+      <h1 class="lesson-title">TypeScript পরিচিতি</h1>
+      <p class="lesson-sub">পরিচিত JavaScript-এর সাথেই টাইপের নিরাপত্তা—কোড চালানোর আগেই ছোটখাটো ভুল ধরে ফেলার সহজ উপায়।</p>
+      <div class="lesson-meta">
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>১২ মিনিট পড়া</span>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>১ / ৪০ পাঠ</span>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>শুরু করা</span>
+      </div>
+    </header>
+
+    <aside class="objectives" aria-labelledby="objectives-title">
+      <h2 id="objectives-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>এই পাঠে যা শিখবেন</h2>
+      <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>JavaScript ও TypeScript-এর সম্পর্ক সহজ ভাষায় বোঝা এবং ব্যাখ্যা করা।</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>কোড রান করার আগেই টাইপের সাহায্যে সাধারণ ভুল কীভাবে ধরা পড়ে তা দেখা।</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>TypeScript কীভাবে কম্পাইল হয়ে ব্রাউজার বা Node.js-এ চলে তা পরিষ্কারভাবে জানা।</span></li></ul>
+    </aside>
+
+    <section class="lesson-section" id="intro-what-is-typescript" aria-labelledby="intro-what-is-typescript-title">
+      <div class="section-heading"><span class="num">01</span><h2 id="intro-what-is-typescript-title">পরিচিত JavaScript-এর সাথেই বাড়তি স্বস্তি</h2></div>
+      <div class="prose"><p>এই বইয়ে আপনাকে স্বাগতম! আপনি যদি ইতোমধ্যে একটুখানি JavaScript জানেন, তবে সুখবর হলো—TypeScript সম্পূর্ণ নতুন কোনো অচেনা ভাষা নয়। এটি আসলে JavaScript-এর ওপর দাঁড়িয়ে থাকা একটি ভাষা, যেখানে আপনার ডেটা বা ভ্যারিয়েবল কোন ধরনের (<code>number</code>, <code>string</code>, নাকি অন্য কিছু), সেটি পরিষ্কারভাবে লিখে রাখার সুযোগ থাকে। এর সবচেয়ে বড় সুবিধা হলো, কোড রান করার আগেই আপনার কোড এডিটর (যেমন VS Code) ভুলগুলো চোখে আঙুল দিয়ে দেখিয়ে দেয়। পুরো ভাষা এক দিনে মুখস্থ করার কোনো দরকার নেই; ছোট ছোট বাস্তব উদাহরণ দেখে, কোড একটু বদলে এবং আউটপুট মিলিয়ে আমরা ধাপে ধাপে এগোব।</p>
+<p>টাইপকে আপনি ডেটার একটি সহজ চুক্তি (contract) হিসেবে ভাবতে পারেন। যেমন কোনো ভ্যারিয়েবলের টাইপ <code>number</code> বলা মানে আমরা সেখানে সংখ্যা আশা করছি, আর <code>string</code> বলা মানে টেক্সট বা লেখা আশা করছি। কোড এডিটর এই চুক্তি দেখেই আপনাকে সঠিক মেথডের সাজেশন দেয় এবং প্রপার্টির (property) নামের বানান ভুল হলে সাথে সাথে লাল দাগ দিয়ে সতর্ক করে। তবে মনে রাখবেন, টাইপ শুধু কোড লেখার সময় আমাদের সতর্ক করে; ইউজার ফর্ম থেকে ভুল ডেটা পাঠালে সেটি নিজে থেকে জাদুর মতো ঠিক হয়ে যায় না।</p></div>
+    </section>
+<section class="lesson-section" id="intro-javascript-bug" aria-labelledby="intro-javascript-bug-title">
+      <div class="section-heading"><span class="num">02</span><h2 id="intro-javascript-bug-title">বইয়ের দোকানের বিল: একটি ছোট ভুলের গল্প</h2></div>
+      <div class="prose"><p>ধরুন, আপনার একটি অনলাইন বইয়ের দোকান আছে। একজন ক্রেতা ৪৫০ টাকার একটি বই কিনলেন, আর ডেলিভারি চার্জ ৫০ টাকা। আপনাকে মোট বিল বের করতে হবে। ওয়েবসাইটের ইনপুট ফর্ম থেকে কোনো সংখ্যা নিলে সেটি প্রায়ই টেক্সট বা <code>string</code> হিসেবে আসে (যেমন <code>&quot;450&quot;</code>)। সাধারণ JavaScript-এ আপনি যদি <code>&quot;450&quot;</code> আর <code>50</code> যোগ (<code>+</code>) করেন, তবে JavaScript সংখ্যা যোগ না করে লেখা দুটিকে পাশাপাশি জুড়ে দিয়ে <code>&quot;45050&quot;</code> বানিয়ে ফেলবে! প্রোগ্রাম ক্র্যাশ করবে না ঠিকই, কিন্তু ক্রেতা ৫০০ টাকার বদলে ৪৫,০৫০ টাকার বিল দেখে আঁতকে উঠবেন।</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">JS</span>
+    <span class="code-filename">delivery.js</span>
+    <button class="copy-button" type="button" data-copy="code-1" aria-label="কোড কপি করুন: delivery.js"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-1"><span class="code-line"><span class="lc"><span class="tok-comment">// সাধারণ JavaScript ফাংশন</span></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> withDelivery(price, delivery) {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">return</span> price + delivery;</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-comment">// &quot;450&quot; এখানে string, তাই যোগ না হয়ে পাশাপাশি বসে গেছে!</span></span></span><span class="code-line"><span class="lc">console.log(withDelivery(<span class="tok-string">&quot;450&quot;</span>, <span class="tok-number">50</span>)); <span class="tok-comment">// আউটপুট: &quot;45050&quot;</span></span></span></code></pre>
+</div><p class="code-caption">সাধারণ JavaScript: ফর্ম থেকে আসা টেক্সটের কারণে বিলের হিসাব ওলটপালট।</p>
+<p>এবার একই ফাংশনটি TypeScript-এ লিখে দেখা যাক। আমরা ফাংশনের প্যারামিটারে (<code>parameter</code>) বলে দেব যে <code>price</code> এবং <code>delivery</code> অবশ্যই <code>number</code> হতে হবে। ফলে ভুল করে <code>&quot;450&quot;</code> পাঠালেই কম্পাইলার সাথে সাথে এরর দেখাবে। নিচের কোডে ভুল কলটি আমরা <code>if (false)</code> ব্লকের ভেতর রেখেছি যেন প্রোগ্রামটি চালানোর সময় ক্র্যাশ না করে, কিন্তু TypeScript যেন ঠিকই পরের লাইনের টাইপ এররটি আমাদের দেখাতে পারে। আর <code>// @ts-expect-error</code> কমেন্ট দিয়ে আমরা কম্পাইলারকে বলেছি—&quot;আমরা জানি পরের লাইনে একটা টাইপ এরর আছে, কারণ আমরা শেখার জন্যই ভুলটি এখানে রেখেছি।&quot; আসল প্রজেক্টে কিন্তু এভাবে এরর চাপা দেওয়া যাবে না!</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">delivery.ts</span>
+    <button class="copy-button" type="button" data-copy="code-2" aria-label="কোড কপি করুন: delivery.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-2"><span class="code-line"><span class="lc"><span class="tok-comment">// প্যারামিটার এবং রিটার্ন টাইপ স্পষ্ট করে দেওয়া হয়েছে</span></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> withDelivery(price: <span class="tok-keyword">number</span>, delivery: <span class="tok-keyword">number</span>): <span class="tok-keyword">number</span> {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">return</span> price + delivery;</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">console.log(withDelivery(<span class="tok-number">450</span>, <span class="tok-number">50</span>)); <span class="tok-comment">// আউটপুট: 500</span></span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">if</span> (<span class="tok-keyword">false</span>) {</span></span><span class="code-line"><span class="lc">  <span class="tok-comment">// @ts-expect-error: দাম এখানে number হতে হবে, string দেওয়া যাবে না।</span></span></span><span class="code-line"><span class="lc">  withDelivery(<span class="tok-string">&quot;450&quot;</span>, <span class="tok-number">50</span>);</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div><p class="code-caption">TypeScript: ফাংশন কল করার জায়গাতেই ভুল ইনপুট ধরা পড়ছে।</p>
+<p>বাস্তবে ফর্ম থেকে <code>&quot;450&quot;</code> আসলে সেটিকে আগে <code>Number(&quot;450&quot;)</code> দিয়ে সংখ্যায় রূপান্তর (convert) করে নিতে হবে এবং সংখ্যাটি সঠিক কি না তা যাচাই করতে হবে। শুধু জোর করে টাইপ বলে দিলেই টেক্সট সংখ্যায় বদলে যায় না—টাইপের চুক্তি আর রানটাইম ডেটা ভ্যালিডেশন দুটি আলাদা কাজ।</p></div>
+    </section>
+<section class="lesson-section" id="intro-compile-pipeline" aria-labelledby="intro-compile-pipeline-title">
+      <div class="section-heading"><span class="num">03</span><h2 id="intro-compile-pipeline-title">TypeScript কোড কীভাবে চলে? (Compile Time বনাম Runtime)</h2></div>
+      <div class="prose"><p>ব্রাউজার বা Node.js সাধারণত সরাসরি TypeScript-এর টাইপ বোঝে না; তারা বোঝে JavaScript। তাই আমাদের কাজের ধাপটি খুব সহজ: প্রথমে আমরা <code>.ts</code> ফাইলে কোড লিখি। এরপর TypeScript কম্পাইলার (<code>tsc</code>) সেই কোড পড়ে সব টাইপ মিলিয়ে দেখে। সব ঠিক থাকলে কম্পাইলার টাইপের অংশগুলো (যেমন <code>: number</code>) মুছে ফেলে পরিষ্কার <code>.js</code> ফাইল তৈরি করে দেয়। এই ধাপটিকে বলে কম্পাইল টাইম (Compile Time)। এরপর তৈরি হওয়া JavaScript ফাইলটি যখন ব্রাউজার বা Node.js-এ চলে, সেটিকে বলে রানটাইম (Runtime)।</p>
+<aside class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M8.5 14a6 6 0 1 1 7 0c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5Z"/></svg><div><span class="callout-title">একটি জরুরি কথা মনে রাখুন</span><p>TypeScript আপনাকে কোড লেখার ও কম্পাইল করার সময় সাহায্য করে। কিন্তু কম্পাইল হওয়ার পর টাইপগুলো মুছে যায়। তাই সার্ভার থেকে আসা API ডেটা, ইউজারের ফর্ম ইনপুট কিংবা ব্যবসার বিশেষ নিয়ম (যেমন বইয়ের দাম কখনো ঋণাত্মক হতে পারে না) রানটাইমে আপনাকে সাধারণ <code>if</code> কন্ডিশন বা ভ্যালিডেশন দিয়েই চেক করতে হবে।</p></div></aside></div>
+    </section>
+<section class="lesson-section" id="intro-reading-guide" aria-labelledby="intro-reading-guide-title">
+      <div class="section-heading"><span class="num">04</span><h2 id="intro-reading-guide-title">এই বইটি কীভাবে পড়লে সবচেয়ে বেশি উপকার পাবেন?</h2></div>
+      <div class="prose"><p>প্রতিটি অধ্যায়ে আমরা প্রথমে একটি বাস্তব সমস্যার কথা বলব, তারপর ছোট কোড দিয়ে তার সমাধান দেখব। কোড ব্লকের ওপর দেওয়া ফাইলের নামগুলো (<code>filename</code>) আলাদা আলাদা ছোট উদাহরণ বোঝায়। কোনো কোড দেখার পর নিজে আগে চিন্তা করুন আউটপুট কী হতে পারে, তারপর চালিয়ে মিলিয়ে দেখুন। অধ্যায়ের শেষে দেওয়া অনুশীলনীটি (Exercise) সমাধান না দেখে আগে নিজে লেখার চেষ্টা করুন। ভুল হলে ভয় পাবেন না—কম্পাইলারের এরর মেসেজ পড়ে বোঝার চেষ্টা করুন সেটি কী চাইছে।</p>
+<ul><li>প্রথমে পুরো অধ্যায়টি গল্পের মতো পড়ে মূল ধারণাটি বুঝে নিন।</li><li>উদাহরণের কোডে নিজের মতো সংখ্যা বা নাম বসিয়ে দেখুন কম্পাইলার কী বলে।</li><li>অনুশীলনী ও কুইজের ব্যাখ্যা পড়ে নিজের বোঝাপড়া ঝালিয়ে নিন।</li></ul></div>
+    </section>
+
+    <section class="takeaways" id="takeaways" aria-labelledby="takeaways-title">
+      <h2 id="takeaways-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v17l-6-4-6 4z"/></svg>মনে রাখার মতো</h2>
+      <ol><li><span class="n">১.</span><span>ফাংশনের প্যারামিটারে টাইপ লিখে দিলে ভুল ধরনের ডেটা পাঠালে কোড এডিটরেই ধরা পড়ে।</span></li><li><span class="n">২.</span><span>কম্পাইল হওয়ার পর টাইপের তথ্য মুছে যায়; রানটাইমে প্রোগ্রাম সাধারণ JavaScript হিসেবেই চলে।</span></li><li><span class="n">৩.</span><span>টাইপ চেকিংয়ের পাশাপাশি ইউজারের ইনপুট ও ব্যবসায়িক নিয়ম যাচাই করার জন্য রানটাইম চেকও রাখতে হয়।</span></li></ol>
+    </section>
+
+    <section class="exercise" id="exercise" aria-labelledby="exercise-title">
+  <div class="eyebrow-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 6l-4 12"/></svg>এবার আপনার পালা</div>
+  <h2 id="exercise-title">বই কেনার মোট খরচ হিসাব</h2>
+  <div class="prose"><p><code>totalPrice</code> নামের একটি ফাংশন লিখুন, যা বইয়ের দাম (<code>unitPrice: number</code>) এবং কয়টি বই (<code>quantity: number</code>) ইনপুট নিয়ে মোট দাম (<code>number</code>) রিটার্ন করবে। ২৫০ টাকা দামের ৩টি বইয়ের মোট দাম কনসোলে প্রিন্ট করুন। এছাড়া <code>if (false)</code> ব্লকের ভেতর <code>&quot;3&quot;</code> (string) পাঠিয়ে একটি প্রত্যাশিত টাইপ এরর (<code>// @ts-expect-error</code>) দেখান।</p><div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">practice.ts</span>
+    <button class="copy-button" type="button" data-copy="code-3" aria-label="কোড কপি করুন: practice.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-3"><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> totalPrice(unitPrice: <span class="tok-keyword">number</span>, quantity: <span class="tok-keyword">number</span>): <span class="tok-keyword">number</span> {</span></span><span class="code-line"><span class="lc">  <span class="tok-comment">// এখানে মোট দাম হিসাব করে রিটার্ন করুন</span></span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">return</span> <span class="tok-number">0</span>;</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-comment">// ২৫০ টাকার ৩টি বইয়ের মোট দাম প্রিন্ট করুন</span></span></span></code></pre>
+</div></div>
+  <details class="solution">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>সমাধান দেখুন</summary>
+    <div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">solution.ts</span>
+    <button class="copy-button" type="button" data-copy="code-4" aria-label="কোড কপি করুন: solution.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-4"><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> totalPrice(unitPrice: <span class="tok-keyword">number</span>, quantity: <span class="tok-keyword">number</span>): <span class="tok-keyword">number</span> {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">return</span> unitPrice * quantity;</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">console.log(totalPrice(<span class="tok-number">250</span>, <span class="tok-number">3</span>)); <span class="tok-comment">// 750</span></span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">if</span> (<span class="tok-keyword">false</span>) {</span></span><span class="code-line"><span class="lc">  <span class="tok-comment">// @ts-expect-error: quantity অবশ্যই number হতে হবে, string নয়।</span></span></span><span class="code-line"><span class="lc">  totalPrice(<span class="tok-number">250</span>, <span class="tok-string">&quot;3&quot;</span>);</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div>
+    <div class="prose"><p>এখানে <code>unitPrice</code> এবং <code>quantity</code> দুটোই <code>number</code>, তাই সাধারণ গুণ (<code>*</code>) করলেই সঠিক ফলাফল পাওয়া যাচ্ছে। আর ভুল করে <code>&quot;3&quot;</code> (string) পাঠালে কম্পাইলার সাথে সাথে বাধা দেয়। <code>if (false)</code> ব্লকটি ব্যবহার করা হয়েছে যেন রানটাইমে ভুল কোডটি না চলে, কিন্তু কম্পাইল টাইমে টাইপ এররটি শেখা যায়।</p></div>
+  </details>
+  <a class="playground-link" href="https://www.typescriptlang.org/play/" target="_blank" rel="noopener noreferrer">Playground-এ লিখুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+</section>
+    <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+  <div class="eyebrow-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>এক মিনিটের যাচাই</div>
+  <h2 id="quiz-title">নিজেকে যাচাই করুন</h2>
+  <p class="quiz-question">TypeScript-এর আসল কাজ কোনটি?</p>
+  <ol class="quiz-options">
+    <li><span class="letter">ক</span><span>সার্ভার থেকে আসা সব JSON ডেটা রানটাইমে একা একা চেক করা</span></li><li><span class="letter">খ</span><span>কোড রান করার আগেই টাইপের ভুল ও অসংগতি ধরতে সাহায্য করা</span></li><li><span class="letter">গ</span><span>JavaScript-এর যোগ-বিয়োগের নিয়ম পাল্টে দেওয়া</span></li><li><span class="letter">ঘ</span><span>কোনো টেস্ট ছাড়াই প্রোগ্রামের সব বাগ জাদুর মতো দূর করা</span></li>
+  </ol>
+  <details class="quiz-answer">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>সঠিক উত্তর দেখুন</summary>
+    <p class="correct">সঠিক উত্তর: কোড রান করার আগেই টাইপের ভুল ও অসংগতি ধরতে সাহায্য করা</p>
+    <p>TypeScript কোড কম্পাইল করার সময় টাইপ বিশ্লেষণ করে ভুল ধরতে সাহায্য করে। এটি JavaScript-এর নিজস্ব রানটাইম নিয়ম বদলায় না এবং বাইরের ডেটা একা একা ভ্যালিডেট করে না।</p>
+  </details>
+</section>
+
+    <section class="references" aria-labelledby="references-title">
+      <h2 id="references-title">আরও গভীরে পড়তে</h2>
+      <ul><li><a href="https://www.typescriptlang.org/docs/handbook/2/basic-types.html" target="_blank" rel="noopener noreferrer">TypeScript Handbook: The Basics <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition" target="_blank" rel="noopener noreferrer">MDN: Addition operator (+) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul>
+    </section>
+
+    <nav class="lesson-nav" aria-label="পাঠের নেভিগেশন">
+      <span></span>
+      <a class="next" href="../../lesson/development-setup/" rel="next"><span><span class="dir">পরের পাঠ</span><span class="ttl">কাজের পরিবেশ তৈরি ও প্রথম প্রোগ্রাম</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+
+    <footer class="article-foot">
+      <span>শেখা হোক নিজের ভাষায়। · <a href="../../privacy/">গোপনীয়তা নীতি</a> · <a href="../../about/">বইয়ের তথ্য</a></span>
+      <a href="#main">উপরে ফিরুন ↑</a>
+    </footer>
+  </article>
+    </div>
+    <aside class="page-rail" aria-label="এই পাতায়">
+      <h2>এই পাতায়</h2>
+      <ul><li><a href="#intro-what-is-typescript">পরিচিত JavaScript-এর সাথেই বাড়তি স্বস্তি</a></li><li><a href="#intro-javascript-bug">বইয়ের দোকানের বিল: একটি ছোট ভুলের গল্প</a></li><li><a href="#intro-compile-pipeline">TypeScript কোড কীভাবে চলে? (Compile Time বনাম Runtime)</a></li><li><a href="#intro-reading-guide">এই বইটি কীভাবে পড়লে সবচেয়ে বেশি উপকার পাবেন?</a></li><li><a href="#takeaways">মনে রাখার মতো</a></li><li><a href="#exercise">হাতে-কলমে অনুশীলন</a></li><li><a href="#quiz">নিজেকে যাচাই করুন</a></li></ul>
+    </aside>
+  </div>
+</main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <div>
+        <span class="footer-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="footer-tag">শুরু থেকে দক্ষতার পথে · সংস্করণ 1.0.1</span>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="ফুটার লিংক">
+      <a href="../../lessons/">সব পাঠ</a>
+      <a href="../../search/">খুঁজুন</a>
+      <a href="../../about/">বই ও প্রকাশক</a>
+      <a href="../../privacy/">গোপনীয়তা নীতি</a>
+      <a href="../../terms/">ব্যবহারের শর্ত</a>
+      <a href="../../licenses/">লাইসেন্স</a>
+      <a href="https://github.com/Mamun-Miah/Typescript-Bangla-Book" target="_blank" rel="noopener noreferrer">সোর্স কোড</a>
+    </nav>
+    <div class="footer-app">
+      <div class="footer-app-copy">
+        <span class="footer-app-kicker">ANDROID APP</span>
+        <span class="footer-app-title">বইটি এখন অ্যাপেও</span>
+        <span class="footer-app-sub">Google Play থেকে ডাউনলোড করে অফলাইনে পড়ুন।</span>
+      </div>
+      <div class="footer-app-actions">
+        <a class="play-link" href="https://play.google.com/store/apps/details?id=com.typescriptbangla.book" target="_blank" rel="noopener noreferrer" aria-label="Google Play থেকে TypeScript বাংলা অ্যাপ ডাউনলোড করুন">
+          <span class="play-icon" aria-hidden="true"><span></span></span>
+          <span class="play-link-copy"><span class="play-link-kicker">GET IT ON</span><span class="play-link-title">Google Play</span></span>
+        </a>
+        <a class="footer-qr" href="https://play.google.com/store/apps/details?id=com.typescriptbangla.book" target="_blank" rel="noopener noreferrer" aria-label="QR স্ক্যান করে Google Play থেকে অ্যাপ ডাউনলোড করুন">
+          <img src="../../assets/images/play-store-qr.svg" width="96" height="96" alt="Google Play থেকে TypeScript বাংলা অ্যাপ ডাউনলোডের QR কোড" loading="lazy">
+          <span><strong>QR স্ক্যান করুন</strong><span>মোবাইল ক্যামেরা দিয়ে স্ক্যান করে অ্যাপ ইনস্টল করুন</span></span>
+        </a>
+      </div>
+    </div>
+    <p class="footer-note">
+      <span>© <span data-year>২০২৬</span> Mamun Miah · স্বতন্ত্র শিক্ষামূলক প্রকল্প</span>
+      <span>Microsoft বা TypeScript টিমের অফিসিয়াল প্রকাশনা নয়।</span>
+    </p>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-label="বইয়ের ভেতরে খুঁজুন">
+  <div class="search-dialog-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input id="search-dialog-input" type="search" placeholder="পাঠ, বিষয় বা কোড খুঁজুন…" autocomplete="off" spellcheck="false" aria-label="পাঠ খুঁজুন">
+    <button class="search-dialog-close" type="button" data-search-close>বন্ধ করুন</button>
+  </div>
+  <div class="search-dialog-body">
+    <p class="search-tip" id="search-dialog-tip">বাংলা বা ইংরেজি শব্দ লিখুন। <kbd>Ctrl</kbd> + <kbd>K</kbd> দিয়েও সার্চ খুলতে পারেন।</p>
+    <ul class="search-results" id="search-dialog-results"></ul>
+  </div>
+</dialog>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

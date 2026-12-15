@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){try{var t=localStorage.getItem('tsb-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var r=localStorage.getItem('tsb-reading');if(r==='large'||r==='xlarge')document.documentElement.dataset.reading=r;}catch(e){}})();</script>
+  <title>প্রজেক্ট: Typed Task Manager — প্রজেক্ট ও পরের ধাপ | TypeScript বাংলা</title>
+  <meta name="description" content="Pure reducer, Discriminated Action Union, ফিল্টারিং এবং অ্যাক্সেসিবল React DOM UI">
+  <meta name="author" content="Mamun Miah">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="keywords" content="প্রজেক্ট: Typed Task Manager, অ্যাডভান্সড, প্রজেক্ট ও পরের ধাপ, TypeScript বাংলা, টাস্কের স্টেট এবং অ্যাকশন ইউনিয়ন দিয়ে একটি ছোট অ্যাপ্লিকেশন ডোমেইন সুন্দরভাবে মডেল করতে পারবেন।, Immutable reducer-কে ফর্ম, চেকবক্স, ডিলিট ও ফিল্টার UI-এর সাথে নির্ভুলভাবে যুক্ত করতে পারবেন।">
+  <link rel="canonical" href="https://typescript-bangla-book.mamundev.com/lesson/project-task-manager/">
+  <link rel="alternate" hreflang="bn" href="https://typescript-bangla-book.mamundev.com/lesson/project-task-manager/">
+  <link rel="alternate" hreflang="x-default" href="https://typescript-bangla-book.mamundev.com/lesson/project-task-manager/">
+  <meta name="theme-color" content="#FAFBF8">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TypeScript বাংলা">
+  <meta property="og:locale" content="bn_BD">
+  <meta property="og:title" content="প্রজেক্ট: Typed Task Manager — প্রজেক্ট ও পরের ধাপ | TypeScript বাংলা">
+  <meta property="og:description" content="Pure reducer, Discriminated Action Union, ফিল্টারিং এবং অ্যাক্সেসিবল React DOM UI">
+  <meta property="og:url" content="https://typescript-bangla-book.mamundev.com/lesson/project-task-manager/">
+  <meta property="og:image" content="https://typescript-bangla-book.mamundev.com/assets/images/og-cover.jpg">
+  <meta property="og:image:alt" content="TypeScript বাংলা — শুরু থেকে দক্ষতার পথে">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="প্রজেক্ট: Typed Task Manager — প্রজেক্ট ও পরের ধাপ | TypeScript বাংলা">
+  <meta name="twitter:description" content="Pure reducer, Discriminated Action Union, ফিল্টারিং এবং অ্যাক্সেসিবল React DOM UI">
+  <meta name="twitter:image" content="https://typescript-bangla-book.mamundev.com/assets/images/og-cover.jpg">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/images/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../../assets/images/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <meta name="tsb-base" content="../../">
+  <meta name="tsb-search-index" content="../../search-index.json">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"প্রজেক্ট: Typed Task Manager","description":"Pure reducer, Discriminated Action Union, ফিল্টারিং এবং অ্যাক্সেসিবল React DOM UI","inLanguage":"bn","learningResourceType":"Lesson","educationalLevel":"অ্যাডভান্সড","timeRequired":"PT55M","url":"https://typescript-bangla-book.mamundev.com/lesson/project-task-manager/","mainEntityOfPage":"https://typescript-bangla-book.mamundev.com/lesson/project-task-manager/","dateModified":"2026-12-12","author":{"@type":"Person","name":"Mamun Miah"},"publisher":{"@type":"Person","name":"Mamun Miah"},"isPartOf":{"@type":"Book","name":"TypeScript বাংলা","url":"https://typescript-bangla-book.mamundev.com/"},"teaches":["টাস্কের স্টেট এবং অ্যাকশন ইউনিয়ন দিয়ে একটি ছোট অ্যাপ্লিকেশন ডোমেইন সুন্দরভাবে মডেল করতে পারবেন।","Immutable reducer-কে ফর্ম, চেকবক্স, ডিলিট ও ফিল্টার UI-এর সাথে নির্ভুলভাবে যুক্ত করতে পারবেন।","UI ছাড়াই আলাদাভাবে Reducer-এর ইউনিট টেস্ট লিখে মূল লজিকের নির্ভরযোগ্যতা যাচাই করতে পারবেন।"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"প্রথম পাতা","item":"https://typescript-bangla-book.mamundev.com/"},{"@type":"ListItem","position":2,"name":"সব পাঠ","item":"https://typescript-bangla-book.mamundev.com/lessons/"},{"@type":"ListItem","position":3,"name":"প্রজেক্ট: Typed Task Manager","item":"https://typescript-bangla-book.mamundev.com/lesson/project-task-manager/"}]}</script>
+</head>
+<body class="page-lesson">
+  <a class="skip-link" href="#main">মূল কন্টেন্টে যান</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span class="brand-copy">
+        <span class="brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="প্রধান মেনু"><a href="../../">বইয়ের শুরু</a><a href="../../lessons/" aria-current="page">সব পাঠ</a><a href="../../about/">পরিচিতি</a><a href="../../privacy/">গোপনীয়তা</a></nav>
+    <div class="header-tools">
+      <button class="icon-button" type="button" data-search-open aria-label="বইয়ের ভেতরে খুঁজুন" title="খুঁজুন ( / )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="ডার্ক মোড চালু করুন" title="ডার্ক মোড" aria-pressed="false"><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+      <button class="icon-button" type="button" data-reading-toggle aria-label="লেখার আকার বদলান" title="লেখার আকার"><span class="font-icon" aria-hidden="true">Aa</span></button>
+      <button class="icon-button menu-button" type="button" data-menu-toggle aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+  <main id="main">
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="lesson-shell">
+    <aside class="book-sidebar" aria-label="বইয়ের সূচিপত্র"><div class="sidebar-brand">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span>
+        <span class="sidebar-brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="sidebar-brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+  </div>
+  <button class="sidebar-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>পাঠ খুঁজুন…</span><kbd>/</kbd></button>
+  <div class="sidebar-label">সূচিপত্র <span>৪০টি পাঠ</span></div>
+  <ul class="chapter-nav">
+    <li>
+        <details open>
+          <summary><span class="pnum">01</span><span class="ptitle">শুরু করা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typescript-introduction/"><span class="n">01</span><span>TypeScript পরিচিতি</span></a></li><li><a href="../../lesson/development-setup/"><span class="n">02</span><span>কাজের পরিবেশ তৈরি ও প্রথম প্রোগ্রাম</span></a></li><li><a href="../../lesson/javascript-foundations/"><span class="n">03</span><span>JavaScript-এর জরুরি ভিত্তি</span></a></li><li><a href="../../lesson/primitive-types/"><span class="n">04</span><span>মৌলিক টাইপ (Primitives) ও ইনফারেন্স</span></a></li><li><a href="../../lesson/arrays-tuples/"><span class="n">05</span><span>Array ও Tuple</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">02</span><span class="ptitle">টাইপের ভাষা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/objects-interfaces/"><span class="n">06</span><span>Object ও Interface</span></a></li><li><a href="../../lesson/aliases-unions/"><span class="n">07</span><span>Type Alias, Union ও Intersection</span></a></li><li><a href="../../lesson/literals-enums/"><span class="n">08</span><span>Literal Types, as const ও Enum</span></a></li><li><a href="../../lesson/null-unknown-never/"><span class="n">09</span><span>null, unknown, any ও never</span></a></li><li><a href="../../lesson/narrowing-guards/"><span class="n">10</span><span>Narrowing ও Type Guard</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">03</span><span class="ptitle">ফাংশন ও মডেলিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typed-functions/"><span class="n">11</span><span>টাইপ-নিরাপদ ফাংশন (Typed Functions)</span></a></li><li><a href="../../lesson/function-overloads/"><span class="n">12</span><span>Function Overloads ও Call Signatures</span></a></li><li><a href="../../lesson/classes-oop/"><span class="n">13</span><span>Class ও Object-Oriented Design</span></a></li><li><a href="../../lesson/structural-typing/"><span class="n">14</span><span>Structural Typing ও Variance</span></a></li><li><a href="../../lesson/discriminated-unions/"><span class="n">15</span><span>Discriminated Union ও State Modeling</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">04</span><span class="ptitle">জেনেরিকের শক্তি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/generics-fundamentals/"><span class="n">16</span><span>Generic-এর মূল ধারণা</span></a></li><li><a href="../../lesson/generic-constraints/"><span class="n">17</span><span>Generic Constraint ও সূক্ষ্ম Inference</span></a></li><li><a href="../../lesson/keyof-typeof/"><span class="n">18</span><span>keyof, typeof ও Indexed Access Type</span></a></li><li><a href="../../lesson/mapped-utility-types/"><span class="n">19</span><span>Mapped Type ও Built-in Utility Types</span></a></li><li><a href="../../lesson/conditional-infer/"><span class="n">20</span><span>Conditional Type ও infer</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">05</span><span class="ptitle">টাইপ ইঞ্জিনিয়ারিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/template-literal-types/"><span class="n">21</span><span>Template Literal Type ও Key Remapping</span></a></li><li><a href="../../lesson/advanced-type-patterns/"><span class="n">22</span><span>Recursive Type ও Branded Type</span></a></li><li><a href="../../lesson/modules-declarations/"><span class="n">23</span><span>Module ও Declaration File (.d.ts)</span></a></li><li><a href="../../lesson/tsconfig-tooling/"><span class="n">24</span><span>tsconfig ও আধুনিক Tooling</span></a></li><li><a href="../../lesson/library-authoring/"><span class="n">25</span><span>টাইপ-নিরাপদ Library ও Package Design</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">06</span><span class="ptitle">রানটাইম ও ডেটা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/promises-async/"><span class="n">26</span><span>Promise ও async/await</span></a></li><li><a href="../../lesson/errors-result/"><span class="n">27</span><span>Error Handling ও Result Pattern</span></a></li><li><a href="../../lesson/runtime-validation/"><span class="n">28</span><span>Runtime Validation ও Data Parsing</span></a></li><li><a href="../../lesson/typed-api-client/"><span class="n">29</span><span>টাইপ-নিরাপদ API Client তৈরি</span></a></li><li><a href="../../lesson/collections-immutability/"><span class="n">30</span><span>Collection ও Immutability</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">07</span><span class="ptitle">প্রোডাকশন প্রস্তুতি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/react-typescript/"><span class="n">31</span><span>React ও TypeScript</span></a></li><li><a href="../../lesson/node-typescript/"><span class="n">32</span><span>Node.js ও TypeScript</span></a></li><li><a href="../../lesson/testing-types/"><span class="n">33</span><span>Runtime Test ও Type Test</span></a></li><li><a href="../../lesson/migration-debugging/"><span class="n">34</span><span>Migration ও Type Error Debugging</span></a></li><li><a href="../../lesson/performance-security/"><span class="n">35</span><span>Performance ও Security</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details open>
+          <summary><span class="pnum">08</span><span class="ptitle">প্রজেক্ট ও পরের ধাপ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/project-task-manager/" aria-current="page"><span class="n">36</span><span>প্রজেক্ট: Typed Task Manager</span></a></li><li><a href="../../lesson/project-rest-api/"><span class="n">37</span><span>প্রজেক্ট: Validated REST API</span></a></li><li><a href="../../lesson/project-typed-library/"><span class="n">38</span><span>প্রজেক্ট: নিজের Typed Library</span></a></li><li><a href="../../lesson/expert-patterns/"><span class="n">39</span><span>Expert Pattern ও Code Review</span></a></li><li><a href="../../lesson/roadmap-reference/"><span class="n">40</span><span>শেখার রোডম্যাপ ও Quick Reference</span></a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+  <div class="sidebar-footer">পড়ুন। লিখুন। বুঝুন। <a href="../../lessons/">সব পাঠ এক পাতায়</a>।</div></aside>
+    <div>
+      <details class="mobile-toc"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>সূচিপত্র ও অন্য পাঠ</summary><div class="toc-panel"><div class="sidebar-brand">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span>
+        <span class="sidebar-brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="sidebar-brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+  </div>
+  <button class="sidebar-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>পাঠ খুঁজুন…</span><kbd>/</kbd></button>
+  <div class="sidebar-label">সূচিপত্র <span>৪০টি পাঠ</span></div>
+  <ul class="chapter-nav">
+    <li>
+        <details open>
+          <summary><span class="pnum">01</span><span class="ptitle">শুরু করা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typescript-introduction/"><span class="n">01</span><span>TypeScript পরিচিতি</span></a></li><li><a href="../../lesson/development-setup/"><span class="n">02</span><span>কাজের পরিবেশ তৈরি ও প্রথম প্রোগ্রাম</span></a></li><li><a href="../../lesson/javascript-foundations/"><span class="n">03</span><span>JavaScript-এর জরুরি ভিত্তি</span></a></li><li><a href="../../lesson/primitive-types/"><span class="n">04</span><span>মৌলিক টাইপ (Primitives) ও ইনফারেন্স</span></a></li><li><a href="../../lesson/arrays-tuples/"><span class="n">05</span><span>Array ও Tuple</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">02</span><span class="ptitle">টাইপের ভাষা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/objects-interfaces/"><span class="n">06</span><span>Object ও Interface</span></a></li><li><a href="../../lesson/aliases-unions/"><span class="n">07</span><span>Type Alias, Union ও Intersection</span></a></li><li><a href="../../lesson/literals-enums/"><span class="n">08</span><span>Literal Types, as const ও Enum</span></a></li><li><a href="../../lesson/null-unknown-never/"><span class="n">09</span><span>null, unknown, any ও never</span></a></li><li><a href="../../lesson/narrowing-guards/"><span class="n">10</span><span>Narrowing ও Type Guard</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">03</span><span class="ptitle">ফাংশন ও মডেলিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typed-functions/"><span class="n">11</span><span>টাইপ-নিরাপদ ফাংশন (Typed Functions)</span></a></li><li><a href="../../lesson/function-overloads/"><span class="n">12</span><span>Function Overloads ও Call Signatures</span></a></li><li><a href="../../lesson/classes-oop/"><span class="n">13</span><span>Class ও Object-Oriented Design</span></a></li><li><a href="../../lesson/structural-typing/"><span class="n">14</span><span>Structural Typing ও Variance</span></a></li><li><a href="../../lesson/discriminated-unions/"><span class="n">15</span><span>Discriminated Union ও State Modeling</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">04</span><span class="ptitle">জেনেরিকের শক্তি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/generics-fundamentals/"><span class="n">16</span><span>Generic-এর মূল ধারণা</span></a></li><li><a href="../../lesson/generic-constraints/"><span class="n">17</span><span>Generic Constraint ও সূক্ষ্ম Inference</span></a></li><li><a href="../../lesson/keyof-typeof/"><span class="n">18</span><span>keyof, typeof ও Indexed Access Type</span></a></li><li><a href="../../lesson/mapped-utility-types/"><span class="n">19</span><span>Mapped Type ও Built-in Utility Types</span></a></li><li><a href="../../lesson/conditional-infer/"><span class="n">20</span><span>Conditional Type ও infer</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">05</span><span class="ptitle">টাইপ ইঞ্জিনিয়ারিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/template-literal-types/"><span class="n">21</span><span>Template Literal Type ও Key Remapping</span></a></li><li><a href="../../lesson/advanced-type-patterns/"><span class="n">22</span><span>Recursive Type ও Branded Type</span></a></li><li><a href="../../lesson/modules-declarations/"><span class="n">23</span><span>Module ও Declaration File (.d.ts)</span></a></li><li><a href="../../lesson/tsconfig-tooling/"><span class="n">24</span><span>tsconfig ও আধুনিক Tooling</span></a></li><li><a href="../../lesson/library-authoring/"><span class="n">25</span><span>টাইপ-নিরাপদ Library ও Package Design</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">06</span><span class="ptitle">রানটাইম ও ডেটা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/promises-async/"><span class="n">26</span><span>Promise ও async/await</span></a></li><li><a href="../../lesson/errors-result/"><span class="n">27</span><span>Error Handling ও Result Pattern</span></a></li><li><a href="../../lesson/runtime-validation/"><span class="n">28</span><span>Runtime Validation ও Data Parsing</span></a></li><li><a href="../../lesson/typed-api-client/"><span class="n">29</span><span>টাইপ-নিরাপদ API Client তৈরি</span></a></li><li><a href="../../lesson/collections-immutability/"><span class="n">30</span><span>Collection ও Immutability</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">07</span><span class="ptitle">প্রোডাকশন প্রস্তুতি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/react-typescript/"><span class="n">31</span><span>React ও TypeScript</span></a></li><li><a href="../../lesson/node-typescript/"><span class="n">32</span><span>Node.js ও TypeScript</span></a></li><li><a href="../../lesson/testing-types/"><span class="n">33</span><span>Runtime Test ও Type Test</span></a></li><li><a href="../../lesson/migration-debugging/"><span class="n">34</span><span>Migration ও Type Error Debugging</span></a></li><li><a href="../../lesson/performance-security/"><span class="n">35</span><span>Performance ও Security</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details open>
+          <summary><span class="pnum">08</span><span class="ptitle">প্রজেক্ট ও পরের ধাপ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/project-task-manager/" aria-current="page"><span class="n">36</span><span>প্রজেক্ট: Typed Task Manager</span></a></li><li><a href="../../lesson/project-rest-api/"><span class="n">37</span><span>প্রজেক্ট: Validated REST API</span></a></li><li><a href="../../lesson/project-typed-library/"><span class="n">38</span><span>প্রজেক্ট: নিজের Typed Library</span></a></li><li><a href="../../lesson/expert-patterns/"><span class="n">39</span><span>Expert Pattern ও Code Review</span></a></li><li><a href="../../lesson/roadmap-reference/"><span class="n">40</span><span>শেখার রোডম্যাপ ও Quick Reference</span></a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+  <div class="sidebar-footer">পড়ুন। লিখুন। বুঝুন। <a href="../../lessons/">সব পাঠ এক পাতায়</a>।</div></div></details>
+      <article class="article" data-article>
+    <div class="breadcrumb">
+      <a href="../../">বই</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+      <a href="../../lessons/">প্রজেক্ট ও পরের ধাপ</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+      <span aria-current="page">পাঠ ৩৬</span>
+    </div>
+    <header class="lesson-hero">
+      <span class="lesson-level"><span class="dot"></span>অ্যাডভান্সড<span class="sep">/</span><span class="part-label">পর্ব ০৮ · প্রজেক্ট ও পরের ধাপ</span></span>
+      <h1 class="lesson-title">প্রজেক্ট: Typed Task Manager</h1>
+      <p class="lesson-sub">Pure reducer, Discriminated Action Union, ফিল্টারিং এবং অ্যাক্সেসিবল React DOM UI</p>
+      <div class="lesson-meta">
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>৫৫ মিনিট পড়া</span>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>৩৬ / ৪০ পাঠ</span>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>প্রজেক্ট ও পরের ধাপ</span>
+      </div>
+    </header>
+
+    <aside class="objectives" aria-labelledby="objectives-title">
+      <h2 id="objectives-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>এই পাঠে যা শিখবেন</h2>
+      <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>টাস্কের স্টেট এবং অ্যাকশন ইউনিয়ন দিয়ে একটি ছোট অ্যাপ্লিকেশন ডোমেইন সুন্দরভাবে মডেল করতে পারবেন।</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Immutable reducer-কে ফর্ম, চেকবক্স, ডিলিট ও ফিল্টার UI-এর সাথে নির্ভুলভাবে যুক্ত করতে পারবেন।</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>UI ছাড়াই আলাদাভাবে Reducer-এর ইউনিট টেস্ট লিখে মূল লজিকের নির্ভরযোগ্যতা যাচাই করতে পারবেন।</span></li></ul>
+    </aside>
+
+    <section class="lesson-section" id="task-project-setup" aria-labelledby="task-project-setup-title">
+      <div class="section-heading"><span class="num">01</span><h2 id="task-project-setup-title">ধাপ ১: প্রজেক্টের পরিকল্পনা ও ফাইল কাঠামো</h2></div>
+      <div class="prose"><p>এতক্ষণ আমরা আলাদা আলাদা অধ্যায়ে যে নিয়মগুলো শিখেছি, এবার সেগুলো মিলিয়ে একটি পূর্ণাঙ্গ <strong>Task Manager</strong> ওয়েব অ্যাপ তৈরি করব। এখানে নতুন কাজ যোগ করা, কাজ সম্পন্ন হিসেবে টিক দেওয়া, কাজ মুছে ফেলা এবং কাজের অবস্থা অনুযায়ী (<code>all</code>, <code>active</code>, <code>done</code>) ফিল্টার করে দেখার ব্যবস্থা থাকবে।</p>
+<p>ডিজাইনের শুরুতেই একটি গুরুত্বপূর্ণ সিদ্ধান্ত নিই: আমরা স্টেটের ভেতরে শুধুমাত্র মূল টাস্কের তালিকা (<code>tasks</code>) এবং বর্তমান ফিল্টার (<code>filter</code>) রাখব। ফিল্টার করার পর যে তালিকাটি স্ক্রিনে দেখা যাবে (<code>visibleTasks</code>) কিংবা কয়টি কাজ বাকি আছে (<code>remaining</code>), সেগুলোর জন্য আলাদা <code>useState</code> নেব না—কারণ মূল <code>tasks</code> থেকেই সেগুলো প্রতিবার সাথে সাথে হিসাব করে নেওয়া যায়। একই তথ্য দুই জায়গায় রাখলে সেগুলোর মধ্যে তালমিল রাখার অহেতুক ঝামেলা তৈরি হয়।</p>
+<ul><li>আপনার কম্পিউটারের আলাদা একটি ফোল্ডারে <code>npm create vite@latest typed-task-manager -- --template react-ts</code> চালিয়ে একটি React + TypeScript প্রজেক্ট তৈরি করুন।</li><li>প্রজেক্ট ফোল্ডারে গিয়ে <code>npm install</code> এবং টেস্টের জন্য <code>npm install -D vitest</code> চালান।</li><li>আমাদের মূল ফাইলগুলো হবে: <code>src/tasks.ts</code> (ডোমেইন ও রিডিউসার), <code>src/App.tsx</code> (ইউজার ইন্টারফেস), <code>src/main.tsx</code> (এন্ট্রি পয়েন্ট) এবং <code>src/tasks.test.ts</code> (টেস্ট)।</li><li>প্রজেক্টটি ব্রাউজারে চালাতে <code>npm run dev</code> এবং প্রোডাকশন বিল্ড যাচাই করতে <code>npm run build</code> ব্যবহার করুন।</li></ul></div>
+    </section>
+<section class="lesson-section" id="task-project-domain-reducer" aria-labelledby="task-project-domain-reducer-title">
+      <div class="section-heading"><span class="num">02</span><h2 id="task-project-domain-reducer-title">ধাপ ২: Pure Reducer-এ ব্যবসার মূল নিয়মগুলো সাজানো</h2></div>
+      <div class="prose"><p>আমাদের অ্যাপের হৃদপিণ্ড হলো <code>src/tasks.ts</code> ফাইলের <code>taskReducer</code> ফাংশনটি। খেয়াল করুন, প্রতিটি কাজের জন্য কী তথ্য লাগবে তা আমরা <code>TaskAction</code> নামের একটি Discriminated Union দিয়ে বেঁধে দিয়েছি: কাজ যোগ করতে (<code>add</code>) লাগবে <code>id</code> ও <code>title</code>, টগল বা ডিলিট করতে লাগবে শুধু <code>id</code>, আর ফিল্টার বদলাতে লাগবে <code>filter</code>।</p>
+<p>একটি খুব ভালো অভ্যাস হলো রিডিউসারকে <strong>Pure Function</strong> হিসেবে রাখা। অর্থাৎ রিডিউসারের ভেতরে আমরা কোনো র‍্যান্ডম আইডি তৈরি করছি না, নেটওয়ার্ক কল করছি না বা সরাসরি ব্রাউজার স্টোরেজে হাত দিচ্ছি না। একই স্টেট এবং একই অ্যাকশন দিলে এটি সবসময় হুবহু একই নতুন স্টেট ফিরিয়ে দেবে। ফলে রিডিউসারটিকে টেস্ট করা পানির মতো সহজ হয়ে যায়!</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">src/tasks.ts</span>
+    <button class="copy-button" type="button" data-copy="code-181" aria-label="কোড কপি করুন: src/tasks.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-181"><span class="code-line"><span class="lc"><span class="tok-keyword">export</span> <span class="tok-keyword">type</span> Task = {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">readonly</span> id: <span class="tok-keyword">string</span>;</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">readonly</span> title: <span class="tok-keyword">string</span>;</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">readonly</span> done: <span class="tok-keyword">boolean</span>;</span></span><span class="code-line"><span class="lc">};</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">export</span> <span class="tok-keyword">type</span> Filter = <span class="tok-string">&#39;all&#39;</span> | <span class="tok-string">&#39;active&#39;</span> | <span class="tok-string">&#39;done&#39;</span>;</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">export</span> <span class="tok-keyword">type</span> TaskState = {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">readonly</span> tasks: <span class="tok-keyword">readonly</span> Task[];</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">readonly</span> filter: Filter;</span></span><span class="code-line"><span class="lc">};</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">export</span> <span class="tok-keyword">type</span> TaskAction =</span></span><span class="code-line"><span class="lc">  | { <span class="tok-keyword">type</span>: <span class="tok-string">&#39;add&#39;</span>; id: <span class="tok-keyword">string</span>; title: <span class="tok-keyword">string</span> }</span></span><span class="code-line"><span class="lc">  | { <span class="tok-keyword">type</span>: <span class="tok-string">&#39;toggle&#39;</span>; id: <span class="tok-keyword">string</span> }</span></span><span class="code-line"><span class="lc">  | { <span class="tok-keyword">type</span>: <span class="tok-string">&#39;remove&#39;</span>; id: <span class="tok-keyword">string</span> }</span></span><span class="code-line"><span class="lc">  | { <span class="tok-keyword">type</span>: <span class="tok-string">&#39;filter&#39;</span>; filter: Filter };</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">export</span> <span class="tok-keyword">const</span> initialState: TaskState = { tasks: [], filter: <span class="tok-string">&#39;all&#39;</span> };</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">export</span> <span class="tok-keyword">function</span> taskReducer(state: TaskState, action: TaskAction): TaskState {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">switch</span> (action.<span class="tok-keyword">type</span>) {</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&#39;add&#39;</span>: {</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">const</span> title = action.title.trim();</span></span><span class="code-line"><span class="lc">      <span class="tok-comment">// খালি শিরোনাম, অতিরিক্ত বড় টেক্সট বা ডুপ্লিকেট আইডি গ্রহণ করা হবে না</span></span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">if</span> (</span></span><span class="code-line"><span class="lc">        !title || title.length &gt; <span class="tok-number">120</span> || !action.id ||</span></span><span class="code-line"><span class="lc">        state.tasks.some((task) =&gt; task.id === action.id)</span></span><span class="code-line"><span class="lc">      ) <span class="tok-keyword">return</span> state;</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> {</span></span><span class="code-line"><span class="lc">        ...state,</span></span><span class="code-line"><span class="lc">        tasks: [...state.tasks, { id: action.id, title, done: <span class="tok-keyword">false</span> }],</span></span><span class="code-line"><span class="lc">      };</span></span><span class="code-line"><span class="lc">    }</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&#39;toggle&#39;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> {</span></span><span class="code-line"><span class="lc">        ...state,</span></span><span class="code-line"><span class="lc">        tasks: state.tasks.map((task) =&gt;</span></span><span class="code-line"><span class="lc">          task.id === action.id ? { ...task, done: !task.done } : task,</span></span><span class="code-line"><span class="lc">        ),</span></span><span class="code-line"><span class="lc">      };</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&#39;remove&#39;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> { ...state, tasks: state.tasks.filter((task) =&gt; task.id !== action.id) };</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&#39;filter&#39;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> { ...state, filter: action.filter };</span></span><span class="code-line"><span class="lc">  }</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">const</span> unexpected: <span class="tok-keyword">never</span> = action;</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&#39;অজানা action: &#39;</span> + JSON.stringify(unexpected));</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">export</span> <span class="tok-keyword">function</span> visibleTasks(state: TaskState): <span class="tok-keyword">readonly</span> Task[] {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">if</span> (state.filter === <span class="tok-string">&#39;all&#39;</span>) <span class="tok-keyword">return</span> state.tasks;</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">return</span> state.tasks.filter((task) =&gt;</span></span><span class="code-line"><span class="lc">    state.filter === <span class="tok-string">&#39;done&#39;</span> ? task.done : !task.done,</span></span><span class="code-line"><span class="lc">  );</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div><p class="code-caption">টাস্ক ডোমেইনের টাইপ, পিওর রিডিউসার এবং ফিল্টার সিলেক্টর ফাংশন।</p></div>
+    </section>
+<section class="lesson-section" id="task-project-form-and-list" aria-labelledby="task-project-form-and-list-title">
+      <div class="section-heading"><span class="num">03</span><h2 id="task-project-form-and-list-title">ধাপ ৩: ফর্ম, ফিল্টার ও টাস্ক লিস্টের React কম্পোনেন্ট তৈরি</h2></div>
+      <div class="prose"><p>এবার <code>src/App.tsx</code>-এ আমরা <code>useReducer(taskReducer, initialState)</code> ব্যবহার করে আমাদের ডোমেইন লজিককে UI-এর সাথে যুক্ত করব। নতুন টাস্ক যোগ করার সময় ব্রাউজারের <code>crypto.randomUUID()</code> দিয়ে ইভেন্ট হ্যান্ডলারের ভেতরেই একটি অনন্য আইডি তৈরি করে অ্যাকশনের সাথে পাঠানো হচ্ছে।</p>
+<p>ব্যবহারযোগ্যতা ও অ্যাক্সেসিবিলিটির (accessibility) দিকেও লক্ষ্য রাখুন: প্রতিটি ফিল্টার বাটনে <code>aria-pressed</code> আছে, এরর বার্তার জন্য <code>role=&quot;alert&quot;</code> আছে এবং মুছে ফেলার বাটনে কোন কাজটি মোছা হচ্ছে তা স্পষ্ট করার জন্য <code>aria-label</code> দেওয়া হয়েছে। ছোট একটি কারিগরি বিষয় মনে রাখবেন: JavaScript-এর <code>string.length</code> ও HTML-এর <code>maxLength</code> আসলে UTF-16 code unit গোনে, তাই বাংলা যুক্তাক্ষরের ক্ষেত্রে দৃশ্যমান অক্ষরের চেয়ে সংখ্যাটি কিছুটা বেশি হতে পারে।</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TSX</span>
+    <span class="code-filename">src/App.tsx</span>
+    <button class="copy-button" type="button" data-copy="code-182" aria-label="কোড কপি করুন: src/App.tsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-182"><span class="code-line"><span class="lc"><span class="tok-keyword">import</span> { useReducer, useState } <span class="tok-keyword">from</span> <span class="tok-string">&#39;react&#39;</span>;</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">import</span> <span class="tok-keyword">type</span> { ChangeEvent, SyntheticEvent } <span class="tok-keyword">from</span> <span class="tok-string">&#39;react&#39;</span>;</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">import</span> { initialState, taskReducer, visibleTasks } <span class="tok-keyword">from</span> <span class="tok-string">&#39;./tasks&#39;</span>;</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">import</span> <span class="tok-keyword">type</span> { Filter } <span class="tok-keyword">from</span> <span class="tok-string">&#39;./tasks&#39;</span>;</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">const</span> filters: { value: Filter; label: <span class="tok-keyword">string</span> }[] = [</span></span><span class="code-line"><span class="lc">  { value: <span class="tok-string">&#39;all&#39;</span>, label: <span class="tok-string">&#39;সব&#39;</span> },</span></span><span class="code-line"><span class="lc">  { value: <span class="tok-string">&#39;active&#39;</span>, label: <span class="tok-string">&#39;বাকি&#39;</span> },</span></span><span class="code-line"><span class="lc">  { value: <span class="tok-string">&#39;done&#39;</span>, label: <span class="tok-string">&#39;সম্পন্ন&#39;</span> },</span></span><span class="code-line"><span class="lc">];</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">export</span> <span class="tok-keyword">default</span> <span class="tok-keyword">function</span> App() {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">const</span> [state, dispatch] = useReducer(taskReducer, initialState);</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">const</span> [title, setTitle] = useState(<span class="tok-string">&#39;&#39;</span>);</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">const</span> [error, setError] = useState&lt;<span class="tok-keyword">string</span> | <span class="tok-keyword">null</span>&gt;(<span class="tok-keyword">null</span>);</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">const</span> tasks = visibleTasks(state);</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">const</span> remaining = state.tasks.filter((task) =&gt; !task.done).length;</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">function</span> changeTitle(event: ChangeEvent&lt;HTMLInputElement&gt;) {</span></span><span class="code-line"><span class="lc">    setTitle(event.currentTarget.value);</span></span><span class="code-line"><span class="lc">  }</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">function</span> addTask(event: SyntheticEvent&lt;HTMLFormElement&gt;) {</span></span><span class="code-line"><span class="lc">    event.preventDefault();</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">const</span> cleanTitle = title.trim();</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">if</span> (!cleanTitle || cleanTitle.length &gt; <span class="tok-number">120</span>) {</span></span><span class="code-line"><span class="lc">      setError(<span class="tok-string">&#39;খালি নয়, সর্বোচ্চ 120 code unit-এর কাজ লিখুন&#39;</span>);</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span>;</span></span><span class="code-line"><span class="lc">    }</span></span><span class="code-line"><span class="lc">    dispatch({ <span class="tok-keyword">type</span>: <span class="tok-string">&#39;add&#39;</span>, id: crypto.randomUUID(), title: cleanTitle });</span></span><span class="code-line"><span class="lc">    setTitle(<span class="tok-string">&#39;&#39;</span>);</span></span><span class="code-line"><span class="lc">    setError(<span class="tok-keyword">null</span>);</span></span><span class="code-line"><span class="lc">  }</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">return</span> (</span></span><span class="code-line"><span class="lc">    &lt;main&gt;</span></span><span class="code-line"><span class="lc">      &lt;h1&gt;আমার কাজ&lt;/h1&gt;</span></span><span class="code-line"><span class="lc">      &lt;form onSubmit={addTask}&gt;</span></span><span class="code-line"><span class="lc">        &lt;label htmlFor=<span class="tok-string">&quot;task-title&quot;</span>&gt;নতুন কাজ&lt;/label&gt;</span></span><span class="code-line"><span class="lc">        &lt;input</span></span><span class="code-line"><span class="lc">          id=<span class="tok-string">&quot;task-title&quot;</span></span></span><span class="code-line"><span class="lc">          value={title}</span></span><span class="code-line"><span class="lc">          maxLength={<span class="tok-number">120</span>}</span></span><span class="code-line"><span class="lc">          onChange={changeTitle}</span></span><span class="code-line"><span class="lc">          aria-describedby={error ? <span class="tok-string">&#39;task-error&#39;</span> : <span class="tok-keyword">undefined</span>}</span></span><span class="code-line"><span class="lc">        /&gt;</span></span><span class="code-line"><span class="lc">        &lt;button <span class="tok-keyword">type</span>=<span class="tok-string">&quot;submit&quot;</span>&gt;যোগ করুন&lt;/button&gt;</span></span><span class="code-line"><span class="lc">        {error &amp;&amp; &lt;p id=<span class="tok-string">&quot;task-error&quot;</span> role=<span class="tok-string">&quot;alert&quot;</span>&gt;{error}&lt;/p&gt;}</span></span><span class="code-line"><span class="lc">      &lt;/form&gt;</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">      &lt;fieldset&gt;</span></span><span class="code-line"><span class="lc">        &lt;legend&gt;কোন কাজ দেখবেন?&lt;/legend&gt;</span></span><span class="code-line"><span class="lc">        {filters.map((filter) =&gt; (</span></span><span class="code-line"><span class="lc">          &lt;button</span></span><span class="code-line"><span class="lc">            key={filter.value}</span></span><span class="code-line"><span class="lc">            <span class="tok-keyword">type</span>=<span class="tok-string">&quot;button&quot;</span></span></span><span class="code-line"><span class="lc">            aria-pressed={state.filter === filter.value}</span></span><span class="code-line"><span class="lc">            onClick={() =&gt; dispatch({ <span class="tok-keyword">type</span>: <span class="tok-string">&#39;filter&#39;</span>, filter: filter.value })}</span></span><span class="code-line"><span class="lc">          &gt;</span></span><span class="code-line"><span class="lc">            {filter.label}</span></span><span class="code-line"><span class="lc">          &lt;/button&gt;</span></span><span class="code-line"><span class="lc">        ))}</span></span><span class="code-line"><span class="lc">      &lt;/fieldset&gt;</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">      &lt;p role=<span class="tok-string">&quot;status&quot;</span>&gt;বাকি কাজ: {remaining}&lt;/p&gt;</span></span><span class="code-line"><span class="lc">      {tasks.length === <span class="tok-number">0</span> &amp;&amp; &lt;p&gt;এই filter-এ কোনো কাজ নেই।&lt;/p&gt;}</span></span><span class="code-line"><span class="lc">      &lt;ul&gt;</span></span><span class="code-line"><span class="lc">        {tasks.map((task) =&gt; (</span></span><span class="code-line"><span class="lc">          &lt;li key={task.id}&gt;</span></span><span class="code-line"><span class="lc">            &lt;label&gt;</span></span><span class="code-line"><span class="lc">              &lt;input</span></span><span class="code-line"><span class="lc">                <span class="tok-keyword">type</span>=<span class="tok-string">&quot;checkbox&quot;</span></span></span><span class="code-line"><span class="lc">                checked={task.done}</span></span><span class="code-line"><span class="lc">                onChange={() =&gt; dispatch({ <span class="tok-keyword">type</span>: <span class="tok-string">&#39;toggle&#39;</span>, id: task.id })}</span></span><span class="code-line"><span class="lc">              /&gt;</span></span><span class="code-line"><span class="lc">              {task.done ? &lt;s&gt;{task.title}&lt;/s&gt; : task.title}</span></span><span class="code-line"><span class="lc">            &lt;/label&gt;</span></span><span class="code-line"><span class="lc">            &lt;button</span></span><span class="code-line"><span class="lc">              <span class="tok-keyword">type</span>=<span class="tok-string">&quot;button&quot;</span></span></span><span class="code-line"><span class="lc">              aria-label={<span class="tok-string">&#39;মুছুন: &#39;</span> + task.title}</span></span><span class="code-line"><span class="lc">              onClick={() =&gt; dispatch({ <span class="tok-keyword">type</span>: <span class="tok-string">&#39;remove&#39;</span>, id: task.id })}</span></span><span class="code-line"><span class="lc">            &gt;</span></span><span class="code-line"><span class="lc">              মুছুন</span></span><span class="code-line"><span class="lc">            &lt;/button&gt;</span></span><span class="code-line"><span class="lc">          &lt;/li&gt;</span></span><span class="code-line"><span class="lc">        ))}</span></span><span class="code-line"><span class="lc">      &lt;/ul&gt;</span></span><span class="code-line"><span class="lc">    &lt;/main&gt;</span></span><span class="code-line"><span class="lc">  );</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div><p class="code-caption">টাইপড ইভেন্ট হ্যান্ডলার ও অ্যাক্সেসিবল কন্ট্রোলসহ সম্পূর্ণ Task Manager UI।</p></div>
+    </section>
+<section class="lesson-section" id="task-project-integration-and-limits" aria-labelledby="task-project-integration-and-limits-title">
+      <div class="section-heading"><span class="num">04</span><h2 id="task-project-integration-and-limits-title">ধাপ ৪: অ্যাপ মাউন্ট করা এবং প্রোডাকশনের পরবর্তী ধাপ</h2></div>
+      <div class="prose"><p>সবশেষে <code>src/main.tsx</code> ফাইলে আমরা DOM থেকে <code>#root</code> এলিমেন্টটি খুঁজে অ্যাপটি মাউন্ট করব। লক্ষ্য করুন, আমরা <code>document.getElementById(&quot;root&quot;)!</code> এভাবে অন্ধভাবে <code>!</code> চিহ্ন বসাইনি; বরং এলিমেন্টটি না পাওয়া গেলে স্পষ্ট এরর দিয়েছি। এখন ডেভ সার্ভার চালু করে কয়েকটি কাজ যোগ করুন, টিক দিন এবং ফিল্টার বদলে দেখুন সবকিছু কী চমৎকারভাবে কাজ করছে!</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TSX</span>
+    <span class="code-filename">src/main.tsx</span>
+    <button class="copy-button" type="button" data-copy="code-183" aria-label="কোড কপি করুন: src/main.tsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-183"><span class="code-line"><span class="lc"><span class="tok-keyword">import</span> { StrictMode } <span class="tok-keyword">from</span> <span class="tok-string">&#39;react&#39;</span>;</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">import</span> { createRoot } <span class="tok-keyword">from</span> <span class="tok-string">&#39;react-dom/client&#39;</span>;</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">import</span> App <span class="tok-keyword">from</span> <span class="tok-string">&#39;./App&#39;</span>;</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">const</span> element = document.getElementById(<span class="tok-string">&#39;root&#39;</span>);</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">if</span> (element === <span class="tok-keyword">null</span>) <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&#39;index.html-এ root element নেই&#39;</span>);</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">createRoot(element).render(</span></span><span class="code-line"><span class="lc">  &lt;StrictMode&gt;</span></span><span class="code-line"><span class="lc">    &lt;App /&gt;</span></span><span class="code-line"><span class="lc">  &lt;/StrictMode&gt;,</span></span><span class="code-line"><span class="lc">);</span></span></code></pre>
+</div><p class="code-caption">নিরাপদ DOM এলিমেন্ট যাচাইসহ React অ্যাপ্লিকেশন মাউন্ট করা।</p>
+<aside class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M8.5 14a6 6 0 1 1 7 0c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5Z"/></svg><div><span class="callout-title">এখান থেকে প্রোডাকশন অ্যাপে যেতে আর কী লাগবে?</span><p>বর্তমানে পেজ রিলোড দিলে কাজগুলো মুছে যাবে কারণ ডেটা মেমোরিতে আছে। আপনি যদি <code>localStorage</code> যোগ করেন, তবে সংরক্ষিত JSON পড়ার সময় অবশ্যই রানটাইম ভ্যালিডেশন করবেন। আর মাল্টি-ইউজার প্রোডাকশন অ্যাপ বানাতে হলে সার্ভার-সাইড ডেটাবেস ও ইউজার অথেনটিকেশন যুক্ত করতে হবে।</p></div></aside></div>
+    </section>
+
+    <section class="takeaways" id="takeaways" aria-labelledby="takeaways-title">
+      <h2 id="takeaways-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v17l-6-4-6 4z"/></svg>মনে রাখার মতো</h2>
+      <ol><li><span class="n">১.</span><span>Pure reducer এবং Discriminated Action Union ব্যবসার নিয়মগুলোকে UI কম্পোনেন্ট থেকে পরিষ্কারভাবে আলাদা রাখে।</span></li><li><span class="n">২.</span><span>ফিল্টার করা তালিকা এবং বাকি কাজের সংখ্যা আলাদা স্টেটে না রেখে মূল স্টেট থেকে হিসাব (derive) করাই নিরাপদ।</span></li><li><span class="n">৩.</span><span>কম্পোনেন্ট রেন্ডার না করেও শুধু রিডিউসার ফাংশনটির ওপর পূর্ণাঙ্গ ইউনিট টেস্ট চালানো যায়।</span></li></ol>
+    </section>
+
+    <section class="exercise" id="exercise" aria-labelledby="exercise-title">
+  <div class="eyebrow-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 6l-4 12"/></svg>এবার আপনার পালা</div>
+  <h2 id="exercise-title">Task Reducer-এর জন্য স্বয়ংক্রিয় Regression Test লিখুন</h2>
+  <div class="prose"><p><code>src/tasks.test.ts</code> ফাইলে আমাদের <code>taskReducer</code> ও <code>visibleTasks</code> ফাংশনগুলোর জন্য টেস্ট লিখুন। কাজ যোগ করা, টগল করা, ফিল্টার করা ও মুছে ফেলার পাশাপাশি এটিও পরীক্ষা করুন যে পুরোনো স্টেট অপরিবর্তিত (immutable) থাকছে এবং খালি শিরোনাম বা ডুপ্লিকেট আইডি যোগ হচ্ছে না।</p><div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">practice.ts</span>
+    <button class="copy-button" type="button" data-copy="code-184" aria-label="কোড কপি করুন: practice.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-184"><span class="code-line"><span class="lc"><span class="tok-keyword">import</span> { describe, expect, it } <span class="tok-keyword">from</span> <span class="tok-string">&#39;vitest&#39;</span>;</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">import</span> { initialState, taskReducer, visibleTasks } <span class="tok-keyword">from</span> <span class="tok-string">&#39;./tasks&#39;</span>;</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">describe(<span class="tok-string">&#39;task manager reducer&#39;</span>, () =&gt; {</span></span><span class="code-line"><span class="lc">  it(<span class="tok-string">&#39;যোগ, toggle, filter ও remove যুক্তভাবে কাজ করে&#39;</span>, () =&gt; {</span></span><span class="code-line"><span class="lc">    <span class="tok-comment">// ১. একটি কাজ যোগ করুন এবং ট্রিম হওয়া নাম যাচাই করুন</span></span></span><span class="code-line"><span class="lc">    <span class="tok-comment">// ২. কাজটি toggle করে done অবস্থা ও ফিল্টার যাচাই করুন</span></span></span><span class="code-line"><span class="lc">    <span class="tok-comment">// ৩. কাজটি remove করে তালিকা খালি হওয়া যাচাই করুন</span></span></span><span class="code-line"><span class="lc">  });</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">  it(<span class="tok-string">&#39;blank title ও duplicate id state বদলায় না&#39;</span>, () =&gt; {</span></span><span class="code-line"><span class="lc">    <span class="tok-comment">// খালি শিরোনাম এবং একই id দুবার পাঠিয়ে পরীক্ষা করুন</span></span></span><span class="code-line"><span class="lc">  });</span></span><span class="code-line"><span class="lc">});</span></span></code></pre>
+</div></div>
+  <details class="solution">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>সমাধান দেখুন</summary>
+    <div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">src/tasks.test.ts</span>
+    <button class="copy-button" type="button" data-copy="code-185" aria-label="কোড কপি করুন: src/tasks.test.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-185"><span class="code-line"><span class="lc"><span class="tok-keyword">import</span> { describe, expect, it } <span class="tok-keyword">from</span> <span class="tok-string">&#39;vitest&#39;</span>;</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">import</span> { initialState, taskReducer, visibleTasks } <span class="tok-keyword">from</span> <span class="tok-string">&#39;./tasks&#39;</span>;</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">describe(<span class="tok-string">&#39;task manager reducer&#39;</span>, () =&gt; {</span></span><span class="code-line"><span class="lc">  it(<span class="tok-string">&#39;যোগ, toggle, filter ও remove যুক্তভাবে কাজ করে&#39;</span>, () =&gt; {</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">const</span> added = taskReducer(initialState, {</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">type</span>: <span class="tok-string">&#39;add&#39;</span>, id: <span class="tok-string">&#39;t1&#39;</span>, title: <span class="tok-string">&#39;  বই পড়া  &#39;</span>,</span></span><span class="code-line"><span class="lc">    });</span></span><span class="code-line"><span class="lc">    expect(added.tasks).toEqual([{ id: <span class="tok-string">&#39;t1&#39;</span>, title: <span class="tok-string">&#39;বই পড়া&#39;</span>, done: <span class="tok-keyword">false</span> }]);</span></span><span class="code-line"><span class="lc">    expect(initialState.tasks).toEqual([]);</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">const</span> toggled = taskReducer(added, { <span class="tok-keyword">type</span>: <span class="tok-string">&#39;toggle&#39;</span>, id: <span class="tok-string">&#39;t1&#39;</span> });</span></span><span class="code-line"><span class="lc">    expect(toggled.tasks[<span class="tok-number">0</span>]?.done).toBe(<span class="tok-keyword">true</span>);</span></span><span class="code-line"><span class="lc">    expect(added.tasks[<span class="tok-number">0</span>]?.done).toBe(<span class="tok-keyword">false</span>);</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">const</span> active = taskReducer(toggled, { <span class="tok-keyword">type</span>: <span class="tok-string">&#39;filter&#39;</span>, filter: <span class="tok-string">&#39;active&#39;</span> });</span></span><span class="code-line"><span class="lc">    expect(visibleTasks(active)).toEqual([]);</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">const</span> done = taskReducer(toggled, { <span class="tok-keyword">type</span>: <span class="tok-string">&#39;filter&#39;</span>, filter: <span class="tok-string">&#39;done&#39;</span> });</span></span><span class="code-line"><span class="lc">    expect(visibleTasks(done)).toHaveLength(<span class="tok-number">1</span>);</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">const</span> removed = taskReducer(done, { <span class="tok-keyword">type</span>: <span class="tok-string">&#39;remove&#39;</span>, id: <span class="tok-string">&#39;t1&#39;</span> });</span></span><span class="code-line"><span class="lc">    expect(removed.tasks).toEqual([]);</span></span><span class="code-line"><span class="lc">  });</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">  it(<span class="tok-string">&#39;blank title ও duplicate id state বদলায় না&#39;</span>, () =&gt; {</span></span><span class="code-line"><span class="lc">    expect(taskReducer(initialState, {</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">type</span>: <span class="tok-string">&#39;add&#39;</span>, id: <span class="tok-string">&#39;empty&#39;</span>, title: <span class="tok-string">&#39;   &#39;</span>,</span></span><span class="code-line"><span class="lc">    })).toBe(initialState);</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">const</span> added = taskReducer(initialState, { <span class="tok-keyword">type</span>: <span class="tok-string">&#39;add&#39;</span>, id: <span class="tok-string">&#39;t1&#39;</span>, title: <span class="tok-string">&#39;কাজ&#39;</span> });</span></span><span class="code-line"><span class="lc">    expect(taskReducer(added, {</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">type</span>: <span class="tok-string">&#39;add&#39;</span>, id: <span class="tok-string">&#39;t1&#39;</span>, title: <span class="tok-string">&#39;অন্য কাজ&#39;</span>,</span></span><span class="code-line"><span class="lc">    })).toBe(added);</span></span><span class="code-line"><span class="lc">  });</span></span><span class="code-line"><span class="lc">});</span></span></code></pre>
+</div>
+    <div class="prose"><p>রিডিউসারটি পিওর ফাংশন হওয়ায় কোনো ব্রাউজার বা DOM ছাড়াই আমরা নিমেষে পুরো অ্যাপের মূল আচরণ পরীক্ষা করে ফেলতে পারলাম।</p></div>
+  </details>
+  <a class="playground-link" href="https://www.typescriptlang.org/play/" target="_blank" rel="noopener noreferrer">Playground-এ লিখুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+</section>
+    <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+  <div class="eyebrow-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>এক মিনিটের যাচাই</div>
+  <h2 id="quiz-title">নিজেকে যাচাই করুন</h2>
+  <p class="quiz-question"><code>taskReducer</code>-এর ভেতরে সরাসরি <code>crypto.randomUUID()</code> না ডেকে বাইরে থেকে <code>action.id</code> পাঠানোর মূল কারণ কী?</p>
+  <ol class="quiz-options">
+    <li><span class="letter">ক</span><span>TypeScript রিডিউসারের ভেতরে স্ট্রিং আইডি সমর্থন করে না</span></li><li><span class="letter">খ</span><span>রিডিউসারকে Pure ও Deterministic রাখা, যাতে একই ইনপুটে সবসময় একই আউটপুট পাওয়া যায় এবং সহজে টেস্ট করা যায়</span></li><li><span class="letter">গ</span><span>React DOM-এ র‍্যান্ডম আইডি ব্যবহার করা নিষিদ্ধ</span></li><li><span class="letter">ঘ</span><span>সবগুলো কাজের আইডি সবসময় একই হওয়া দরকার</span></li>
+  </ol>
+  <details class="quiz-answer">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>সঠিক উত্তর দেখুন</summary>
+    <p class="correct">সঠিক উত্তর: রিডিউসারকে Pure ও Deterministic রাখা, যাতে একই ইনপুটে সবসময় একই আউটপুট পাওয়া যায় এবং সহজে টেস্ট করা যায়</p>
+    <p>ইভেন্ট হ্যান্ডলারের ভেতরে নতুন আইডি তৈরি করে অ্যাকশনে পাঠালে রিডিউসারটি সম্পূর্ণ পিওর থাকে। এতে ইউনিট টেস্ট এবং React Strict Mode-এ এর আচরণ শতভাগ নির্ভরযোগ্য হয়।</p>
+  </details>
+</section>
+
+    <section class="references" aria-labelledby="references-title">
+      <h2 id="references-title">আরও গভীরে পড়তে</h2>
+      <ul><li><a href="https://react.dev/reference/react/useReducer" target="_blank" rel="noopener noreferrer">React: useReducer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://react.dev/learn/build-a-react-app-from-scratch" target="_blank" rel="noopener noreferrer">React: Build a React App from Scratch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://react.dev/learn/choosing-the-state-structure" target="_blank" rel="noopener noreferrer">React: Choosing the State Structure <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID" target="_blank" rel="noopener noreferrer">MDN: Crypto.randomUUID() <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul>
+    </section>
+
+    <nav class="lesson-nav" aria-label="পাঠের নেভিগেশন">
+      <a href="../../lesson/performance-security/" rel="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span><span class="dir">আগের পাঠ</span><span class="ttl">Performance ও Security</span></span></a>
+      <a class="next" href="../../lesson/project-rest-api/" rel="next"><span><span class="dir">পরের পাঠ</span><span class="ttl">প্রজেক্ট: Validated REST API</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+
+    <footer class="article-foot">
+      <span>শেখা হোক নিজের ভাষায়। · <a href="../../privacy/">গোপনীয়তা নীতি</a> · <a href="../../about/">বইয়ের তথ্য</a></span>
+      <a href="#main">উপরে ফিরুন ↑</a>
+    </footer>
+  </article>
+    </div>
+    <aside class="page-rail" aria-label="এই পাতায়">
+      <h2>এই পাতায়</h2>
+      <ul><li><a href="#task-project-setup">ধাপ ১: প্রজেক্টের পরিকল্পনা ও ফাইল কাঠামো</a></li><li><a href="#task-project-domain-reducer">ধাপ ২: Pure Reducer-এ ব্যবসার মূল নিয়মগুলো সাজানো</a></li><li><a href="#task-project-form-and-list">ধাপ ৩: ফর্ম, ফিল্টার ও টাস্ক লিস্টের React কম্পোনেন্ট তৈরি</a></li><li><a href="#task-project-integration-and-limits">ধাপ ৪: অ্যাপ মাউন্ট করা এবং প্রোডাকশনের পরবর্তী ধাপ</a></li><li><a href="#takeaways">মনে রাখার মতো</a></li><li><a href="#exercise">হাতে-কলমে অনুশীলন</a></li><li><a href="#quiz">নিজেকে যাচাই করুন</a></li></ul>
+    </aside>
+  </div>
+</main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <div>
+        <span class="footer-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="footer-tag">শুরু থেকে দক্ষতার পথে · সংস্করণ 1.0.1</span>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="ফুটার লিংক">
+      <a href="../../lessons/">সব পাঠ</a>
+      <a href="../../search/">খুঁজুন</a>
+      <a href="../../about/">বই ও প্রকাশক</a>
+      <a href="../../privacy/">গোপনীয়তা নীতি</a>
+      <a href="../../terms/">ব্যবহারের শর্ত</a>
+      <a href="../../licenses/">লাইসেন্স</a>
+      <a href="https://github.com/Mamun-Miah/Typescript-Bangla-Book" target="_blank" rel="noopener noreferrer">সোর্স কোড</a>
+    </nav>
+    <div class="footer-app">
+      <div class="footer-app-copy">
+        <span class="footer-app-kicker">ANDROID APP</span>
+        <span class="footer-app-title">বইটি এখন অ্যাপেও</span>
+        <span class="footer-app-sub">Google Play থেকে ডাউনলোড করে অফলাইনে পড়ুন।</span>
+      </div>
+      <div class="footer-app-actions">
+        <a class="play-link" href="https://play.google.com/store/apps/details?id=com.typescriptbangla.book" target="_blank" rel="noopener noreferrer" aria-label="Google Play থেকে TypeScript বাংলা অ্যাপ ডাউনলোড করুন">
+          <span class="play-icon" aria-hidden="true"><span></span></span>
+          <span class="play-link-copy"><span class="play-link-kicker">GET IT ON</span><span class="play-link-title">Google Play</span></span>
+        </a>
+        <a class="footer-qr" href="https://play.google.com/store/apps/details?id=com.typescriptbangla.book" target="_blank" rel="noopener noreferrer" aria-label="QR স্ক্যান করে Google Play থেকে অ্যাপ ডাউনলোড করুন">
+          <img src="../../assets/images/play-store-qr.svg" width="96" height="96" alt="Google Play থেকে TypeScript বাংলা অ্যাপ ডাউনলোডের QR কোড" loading="lazy">
+          <span><strong>QR স্ক্যান করুন</strong><span>মোবাইল ক্যামেরা দিয়ে স্ক্যান করে অ্যাপ ইনস্টল করুন</span></span>
+        </a>
+      </div>
+    </div>
+    <p class="footer-note">
+      <span>© <span data-year>২০২৬</span> Mamun Miah · স্বতন্ত্র শিক্ষামূলক প্রকল্প</span>
+      <span>Microsoft বা TypeScript টিমের অফিসিয়াল প্রকাশনা নয়।</span>
+    </p>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-label="বইয়ের ভেতরে খুঁজুন">
+  <div class="search-dialog-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input id="search-dialog-input" type="search" placeholder="পাঠ, বিষয় বা কোড খুঁজুন…" autocomplete="off" spellcheck="false" aria-label="পাঠ খুঁজুন">
+    <button class="search-dialog-close" type="button" data-search-close>বন্ধ করুন</button>
+  </div>
+  <div class="search-dialog-body">
+    <p class="search-tip" id="search-dialog-tip">বাংলা বা ইংরেজি শব্দ লিখুন। <kbd>Ctrl</kbd> + <kbd>K</kbd> দিয়েও সার্চ খুলতে পারেন।</p>
+    <ul class="search-results" id="search-dialog-results"></ul>
+  </div>
+</dialog>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

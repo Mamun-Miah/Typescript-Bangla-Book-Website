@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){try{var t=localStorage.getItem('tsb-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var r=localStorage.getItem('tsb-reading');if(r==='large'||r==='xlarge')document.documentElement.dataset.reading=r;}catch(e){}})();</script>
+  <title>Discriminated Union ও State Modeling — ফাংশন ও মডেলিং | TypeScript বাংলা</title>
+  <meta name="description" content="অ্যাপের লোডিং, সাকসেস ও এরর অবস্থাকে নিখুঁতভাবে প্রকাশ করা এবং কোনো কেস বাদ পড়া ঠেকানো।">
+  <meta name="author" content="Mamun Miah">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="keywords" content="Discriminated Union ও State Modeling, মধ্যবর্তী, ফাংশন ও মডেলিং, TypeScript বাংলা, অনেকগুলো এলোমেলো ঐচ্ছিক প্রপার্টির বদলে একটি সাধারণ ট্যাগ (`status` বা `type`) দিয়ে Discriminated Union তৈরি করা।, `switch` স্টেটমেন্ট এবং `assertNever` ব্যবহার করে সবগুলো অবস্থা (Exhaustiveness Check) কভার করা হয়েছে কি না তা নিশ্চিত করা।">
+  <link rel="canonical" href="https://typescript-bangla-book.mamundev.com/lesson/discriminated-unions/">
+  <link rel="alternate" hreflang="bn" href="https://typescript-bangla-book.mamundev.com/lesson/discriminated-unions/">
+  <link rel="alternate" hreflang="x-default" href="https://typescript-bangla-book.mamundev.com/lesson/discriminated-unions/">
+  <meta name="theme-color" content="#FAFBF8">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TypeScript বাংলা">
+  <meta property="og:locale" content="bn_BD">
+  <meta property="og:title" content="Discriminated Union ও State Modeling — ফাংশন ও মডেলিং | TypeScript বাংলা">
+  <meta property="og:description" content="অ্যাপের লোডিং, সাকসেস ও এরর অবস্থাকে নিখুঁতভাবে প্রকাশ করা এবং কোনো কেস বাদ পড়া ঠেকানো।">
+  <meta property="og:url" content="https://typescript-bangla-book.mamundev.com/lesson/discriminated-unions/">
+  <meta property="og:image" content="https://typescript-bangla-book.mamundev.com/assets/images/og-cover.jpg">
+  <meta property="og:image:alt" content="TypeScript বাংলা — শুরু থেকে দক্ষতার পথে">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Discriminated Union ও State Modeling — ফাংশন ও মডেলিং | TypeScript বাংলা">
+  <meta name="twitter:description" content="অ্যাপের লোডিং, সাকসেস ও এরর অবস্থাকে নিখুঁতভাবে প্রকাশ করা এবং কোনো কেস বাদ পড়া ঠেকানো।">
+  <meta name="twitter:image" content="https://typescript-bangla-book.mamundev.com/assets/images/og-cover.jpg">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/images/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../../assets/images/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <meta name="tsb-base" content="../../">
+  <meta name="tsb-search-index" content="../../search-index.json">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Discriminated Union ও State Modeling","description":"অ্যাপের লোডিং, সাকসেস ও এরর অবস্থাকে নিখুঁতভাবে প্রকাশ করা এবং কোনো কেস বাদ পড়া ঠেকানো।","inLanguage":"bn","learningResourceType":"Lesson","educationalLevel":"মধ্যবর্তী","timeRequired":"PT22M","url":"https://typescript-bangla-book.mamundev.com/lesson/discriminated-unions/","mainEntityOfPage":"https://typescript-bangla-book.mamundev.com/lesson/discriminated-unions/","dateModified":"2026-12-12","author":{"@type":"Person","name":"Mamun Miah"},"publisher":{"@type":"Person","name":"Mamun Miah"},"isPartOf":{"@type":"Book","name":"TypeScript বাংলা","url":"https://typescript-bangla-book.mamundev.com/"},"teaches":["অনেকগুলো এলোমেলো ঐচ্ছিক প্রপার্টির বদলে একটি সাধারণ ট্যাগ (`status` বা `type`) দিয়ে Discriminated Union তৈরি করা।","`switch` স্টেটমেন্ট এবং `assertNever` ব্যবহার করে সবগুলো অবস্থা (Exhaustiveness Check) কভার করা হয়েছে কি না তা নিশ্চিত করা।","এক স্টেট থেকে অন্য স্টেটে যাওয়ার নিয়ম (State Transition) পরিষ্কারভাবে লেখা।"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"প্রথম পাতা","item":"https://typescript-bangla-book.mamundev.com/"},{"@type":"ListItem","position":2,"name":"সব পাঠ","item":"https://typescript-bangla-book.mamundev.com/lessons/"},{"@type":"ListItem","position":3,"name":"Discriminated Union ও State Modeling","item":"https://typescript-bangla-book.mamundev.com/lesson/discriminated-unions/"}]}</script>
+</head>
+<body class="page-lesson">
+  <a class="skip-link" href="#main">মূল কন্টেন্টে যান</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span class="brand-copy">
+        <span class="brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="প্রধান মেনু"><a href="../../">বইয়ের শুরু</a><a href="../../lessons/" aria-current="page">সব পাঠ</a><a href="../../about/">পরিচিতি</a><a href="../../privacy/">গোপনীয়তা</a></nav>
+    <div class="header-tools">
+      <button class="icon-button" type="button" data-search-open aria-label="বইয়ের ভেতরে খুঁজুন" title="খুঁজুন ( / )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="ডার্ক মোড চালু করুন" title="ডার্ক মোড" aria-pressed="false"><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+      <button class="icon-button" type="button" data-reading-toggle aria-label="লেখার আকার বদলান" title="লেখার আকার"><span class="font-icon" aria-hidden="true">Aa</span></button>
+      <button class="icon-button menu-button" type="button" data-menu-toggle aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+  <main id="main">
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="lesson-shell">
+    <aside class="book-sidebar" aria-label="বইয়ের সূচিপত্র"><div class="sidebar-brand">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span>
+        <span class="sidebar-brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="sidebar-brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+  </div>
+  <button class="sidebar-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>পাঠ খুঁজুন…</span><kbd>/</kbd></button>
+  <div class="sidebar-label">সূচিপত্র <span>৪০টি পাঠ</span></div>
+  <ul class="chapter-nav">
+    <li>
+        <details open>
+          <summary><span class="pnum">01</span><span class="ptitle">শুরু করা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typescript-introduction/"><span class="n">01</span><span>TypeScript পরিচিতি</span></a></li><li><a href="../../lesson/development-setup/"><span class="n">02</span><span>কাজের পরিবেশ তৈরি ও প্রথম প্রোগ্রাম</span></a></li><li><a href="../../lesson/javascript-foundations/"><span class="n">03</span><span>JavaScript-এর জরুরি ভিত্তি</span></a></li><li><a href="../../lesson/primitive-types/"><span class="n">04</span><span>মৌলিক টাইপ (Primitives) ও ইনফারেন্স</span></a></li><li><a href="../../lesson/arrays-tuples/"><span class="n">05</span><span>Array ও Tuple</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">02</span><span class="ptitle">টাইপের ভাষা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/objects-interfaces/"><span class="n">06</span><span>Object ও Interface</span></a></li><li><a href="../../lesson/aliases-unions/"><span class="n">07</span><span>Type Alias, Union ও Intersection</span></a></li><li><a href="../../lesson/literals-enums/"><span class="n">08</span><span>Literal Types, as const ও Enum</span></a></li><li><a href="../../lesson/null-unknown-never/"><span class="n">09</span><span>null, unknown, any ও never</span></a></li><li><a href="../../lesson/narrowing-guards/"><span class="n">10</span><span>Narrowing ও Type Guard</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details open>
+          <summary><span class="pnum">03</span><span class="ptitle">ফাংশন ও মডেলিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typed-functions/"><span class="n">11</span><span>টাইপ-নিরাপদ ফাংশন (Typed Functions)</span></a></li><li><a href="../../lesson/function-overloads/"><span class="n">12</span><span>Function Overloads ও Call Signatures</span></a></li><li><a href="../../lesson/classes-oop/"><span class="n">13</span><span>Class ও Object-Oriented Design</span></a></li><li><a href="../../lesson/structural-typing/"><span class="n">14</span><span>Structural Typing ও Variance</span></a></li><li><a href="../../lesson/discriminated-unions/" aria-current="page"><span class="n">15</span><span>Discriminated Union ও State Modeling</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">04</span><span class="ptitle">জেনেরিকের শক্তি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/generics-fundamentals/"><span class="n">16</span><span>Generic-এর মূল ধারণা</span></a></li><li><a href="../../lesson/generic-constraints/"><span class="n">17</span><span>Generic Constraint ও সূক্ষ্ম Inference</span></a></li><li><a href="../../lesson/keyof-typeof/"><span class="n">18</span><span>keyof, typeof ও Indexed Access Type</span></a></li><li><a href="../../lesson/mapped-utility-types/"><span class="n">19</span><span>Mapped Type ও Built-in Utility Types</span></a></li><li><a href="../../lesson/conditional-infer/"><span class="n">20</span><span>Conditional Type ও infer</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">05</span><span class="ptitle">টাইপ ইঞ্জিনিয়ারিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/template-literal-types/"><span class="n">21</span><span>Template Literal Type ও Key Remapping</span></a></li><li><a href="../../lesson/advanced-type-patterns/"><span class="n">22</span><span>Recursive Type ও Branded Type</span></a></li><li><a href="../../lesson/modules-declarations/"><span class="n">23</span><span>Module ও Declaration File (.d.ts)</span></a></li><li><a href="../../lesson/tsconfig-tooling/"><span class="n">24</span><span>tsconfig ও আধুনিক Tooling</span></a></li><li><a href="../../lesson/library-authoring/"><span class="n">25</span><span>টাইপ-নিরাপদ Library ও Package Design</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">06</span><span class="ptitle">রানটাইম ও ডেটা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/promises-async/"><span class="n">26</span><span>Promise ও async/await</span></a></li><li><a href="../../lesson/errors-result/"><span class="n">27</span><span>Error Handling ও Result Pattern</span></a></li><li><a href="../../lesson/runtime-validation/"><span class="n">28</span><span>Runtime Validation ও Data Parsing</span></a></li><li><a href="../../lesson/typed-api-client/"><span class="n">29</span><span>টাইপ-নিরাপদ API Client তৈরি</span></a></li><li><a href="../../lesson/collections-immutability/"><span class="n">30</span><span>Collection ও Immutability</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">07</span><span class="ptitle">প্রোডাকশন প্রস্তুতি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/react-typescript/"><span class="n">31</span><span>React ও TypeScript</span></a></li><li><a href="../../lesson/node-typescript/"><span class="n">32</span><span>Node.js ও TypeScript</span></a></li><li><a href="../../lesson/testing-types/"><span class="n">33</span><span>Runtime Test ও Type Test</span></a></li><li><a href="../../lesson/migration-debugging/"><span class="n">34</span><span>Migration ও Type Error Debugging</span></a></li><li><a href="../../lesson/performance-security/"><span class="n">35</span><span>Performance ও Security</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">08</span><span class="ptitle">প্রজেক্ট ও পরের ধাপ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/project-task-manager/"><span class="n">36</span><span>প্রজেক্ট: Typed Task Manager</span></a></li><li><a href="../../lesson/project-rest-api/"><span class="n">37</span><span>প্রজেক্ট: Validated REST API</span></a></li><li><a href="../../lesson/project-typed-library/"><span class="n">38</span><span>প্রজেক্ট: নিজের Typed Library</span></a></li><li><a href="../../lesson/expert-patterns/"><span class="n">39</span><span>Expert Pattern ও Code Review</span></a></li><li><a href="../../lesson/roadmap-reference/"><span class="n">40</span><span>শেখার রোডম্যাপ ও Quick Reference</span></a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+  <div class="sidebar-footer">পড়ুন। লিখুন। বুঝুন। <a href="../../lessons/">সব পাঠ এক পাতায়</a>।</div></aside>
+    <div>
+      <details class="mobile-toc"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>সূচিপত্র ও অন্য পাঠ</summary><div class="toc-panel"><div class="sidebar-brand">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span>
+        <span class="sidebar-brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="sidebar-brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+  </div>
+  <button class="sidebar-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>পাঠ খুঁজুন…</span><kbd>/</kbd></button>
+  <div class="sidebar-label">সূচিপত্র <span>৪০টি পাঠ</span></div>
+  <ul class="chapter-nav">
+    <li>
+        <details open>
+          <summary><span class="pnum">01</span><span class="ptitle">শুরু করা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typescript-introduction/"><span class="n">01</span><span>TypeScript পরিচিতি</span></a></li><li><a href="../../lesson/development-setup/"><span class="n">02</span><span>কাজের পরিবেশ তৈরি ও প্রথম প্রোগ্রাম</span></a></li><li><a href="../../lesson/javascript-foundations/"><span class="n">03</span><span>JavaScript-এর জরুরি ভিত্তি</span></a></li><li><a href="../../lesson/primitive-types/"><span class="n">04</span><span>মৌলিক টাইপ (Primitives) ও ইনফারেন্স</span></a></li><li><a href="../../lesson/arrays-tuples/"><span class="n">05</span><span>Array ও Tuple</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">02</span><span class="ptitle">টাইপের ভাষা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/objects-interfaces/"><span class="n">06</span><span>Object ও Interface</span></a></li><li><a href="../../lesson/aliases-unions/"><span class="n">07</span><span>Type Alias, Union ও Intersection</span></a></li><li><a href="../../lesson/literals-enums/"><span class="n">08</span><span>Literal Types, as const ও Enum</span></a></li><li><a href="../../lesson/null-unknown-never/"><span class="n">09</span><span>null, unknown, any ও never</span></a></li><li><a href="../../lesson/narrowing-guards/"><span class="n">10</span><span>Narrowing ও Type Guard</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details open>
+          <summary><span class="pnum">03</span><span class="ptitle">ফাংশন ও মডেলিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typed-functions/"><span class="n">11</span><span>টাইপ-নিরাপদ ফাংশন (Typed Functions)</span></a></li><li><a href="../../lesson/function-overloads/"><span class="n">12</span><span>Function Overloads ও Call Signatures</span></a></li><li><a href="../../lesson/classes-oop/"><span class="n">13</span><span>Class ও Object-Oriented Design</span></a></li><li><a href="../../lesson/structural-typing/"><span class="n">14</span><span>Structural Typing ও Variance</span></a></li><li><a href="../../lesson/discriminated-unions/" aria-current="page"><span class="n">15</span><span>Discriminated Union ও State Modeling</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">04</span><span class="ptitle">জেনেরিকের শক্তি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/generics-fundamentals/"><span class="n">16</span><span>Generic-এর মূল ধারণা</span></a></li><li><a href="../../lesson/generic-constraints/"><span class="n">17</span><span>Generic Constraint ও সূক্ষ্ম Inference</span></a></li><li><a href="../../lesson/keyof-typeof/"><span class="n">18</span><span>keyof, typeof ও Indexed Access Type</span></a></li><li><a href="../../lesson/mapped-utility-types/"><span class="n">19</span><span>Mapped Type ও Built-in Utility Types</span></a></li><li><a href="../../lesson/conditional-infer/"><span class="n">20</span><span>Conditional Type ও infer</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">05</span><span class="ptitle">টাইপ ইঞ্জিনিয়ারিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/template-literal-types/"><span class="n">21</span><span>Template Literal Type ও Key Remapping</span></a></li><li><a href="../../lesson/advanced-type-patterns/"><span class="n">22</span><span>Recursive Type ও Branded Type</span></a></li><li><a href="../../lesson/modules-declarations/"><span class="n">23</span><span>Module ও Declaration File (.d.ts)</span></a></li><li><a href="../../lesson/tsconfig-tooling/"><span class="n">24</span><span>tsconfig ও আধুনিক Tooling</span></a></li><li><a href="../../lesson/library-authoring/"><span class="n">25</span><span>টাইপ-নিরাপদ Library ও Package Design</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">06</span><span class="ptitle">রানটাইম ও ডেটা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/promises-async/"><span class="n">26</span><span>Promise ও async/await</span></a></li><li><a href="../../lesson/errors-result/"><span class="n">27</span><span>Error Handling ও Result Pattern</span></a></li><li><a href="../../lesson/runtime-validation/"><span class="n">28</span><span>Runtime Validation ও Data Parsing</span></a></li><li><a href="../../lesson/typed-api-client/"><span class="n">29</span><span>টাইপ-নিরাপদ API Client তৈরি</span></a></li><li><a href="../../lesson/collections-immutability/"><span class="n">30</span><span>Collection ও Immutability</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">07</span><span class="ptitle">প্রোডাকশন প্রস্তুতি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/react-typescript/"><span class="n">31</span><span>React ও TypeScript</span></a></li><li><a href="../../lesson/node-typescript/"><span class="n">32</span><span>Node.js ও TypeScript</span></a></li><li><a href="../../lesson/testing-types/"><span class="n">33</span><span>Runtime Test ও Type Test</span></a></li><li><a href="../../lesson/migration-debugging/"><span class="n">34</span><span>Migration ও Type Error Debugging</span></a></li><li><a href="../../lesson/performance-security/"><span class="n">35</span><span>Performance ও Security</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">08</span><span class="ptitle">প্রজেক্ট ও পরের ধাপ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/project-task-manager/"><span class="n">36</span><span>প্রজেক্ট: Typed Task Manager</span></a></li><li><a href="../../lesson/project-rest-api/"><span class="n">37</span><span>প্রজেক্ট: Validated REST API</span></a></li><li><a href="../../lesson/project-typed-library/"><span class="n">38</span><span>প্রজেক্ট: নিজের Typed Library</span></a></li><li><a href="../../lesson/expert-patterns/"><span class="n">39</span><span>Expert Pattern ও Code Review</span></a></li><li><a href="../../lesson/roadmap-reference/"><span class="n">40</span><span>শেখার রোডম্যাপ ও Quick Reference</span></a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+  <div class="sidebar-footer">পড়ুন। লিখুন। বুঝুন। <a href="../../lessons/">সব পাঠ এক পাতায়</a>।</div></div></details>
+      <article class="article" data-article>
+    <div class="breadcrumb">
+      <a href="../../">বই</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+      <a href="../../lessons/">ফাংশন ও মডেলিং</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+      <span aria-current="page">পাঠ ১৫</span>
+    </div>
+    <header class="lesson-hero">
+      <span class="lesson-level"><span class="dot"></span>মধ্যবর্তী<span class="sep">/</span><span class="part-label">পর্ব ০৩ · ফাংশন ও মডেলিং</span></span>
+      <h1 class="lesson-title">Discriminated Union ও State Modeling</h1>
+      <p class="lesson-sub">অ্যাপের লোডিং, সাকসেস ও এরর অবস্থাকে নিখুঁতভাবে প্রকাশ করা এবং কোনো কেস বাদ পড়া ঠেকানো।</p>
+      <div class="lesson-meta">
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>২২ মিনিট পড়া</span>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>১৫ / ৪০ পাঠ</span>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>ফাংশন ও মডেলিং</span>
+      </div>
+    </header>
+
+    <aside class="objectives" aria-labelledby="objectives-title">
+      <h2 id="objectives-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>এই পাঠে যা শিখবেন</h2>
+      <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>অনেকগুলো এলোমেলো ঐচ্ছিক প্রপার্টির বদলে একটি সাধারণ ট্যাগ (<code>status</code> বা <code>type</code>) দিয়ে Discriminated Union তৈরি করা।</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span><code>switch</code> স্টেটমেন্ট এবং <code>assertNever</code> ব্যবহার করে সবগুলো অবস্থা (Exhaustiveness Check) কভার করা হয়েছে কি না তা নিশ্চিত করা।</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>এক স্টেট থেকে অন্য স্টেটে যাওয়ার নিয়ম (State Transition) পরিষ্কারভাবে লেখা।</span></li></ul>
+    </aside>
+
+    <section class="lesson-section" id="states-correlated-data" aria-labelledby="states-correlated-data-title">
+      <div class="section-heading"><span class="num">01</span><h2 id="states-correlated-data-title">অগোছালো Optional প্রপার্টি বাদ দিয়ে পরিষ্কার State তৈরি</h2></div>
+      <div class="prose"><p>ধরুন, আপনার অ্যাপে একটি অধ্যায় লোড হচ্ছে। এর চারটি অবস্থা হতে পারে: এখনো শুরু হয়নি (<code>idle</code>), লোড হচ্ছে (<code>loading</code>), পড়া প্রস্তুত (<code>ready</code>), অথবা কোনো সমস্যা হয়েছে (<code>error</code>)। অনেকে একটি অবজেক্টেই <code>isLoading?: boolean</code>, <code>title?: string</code>, <code>errorMessage?: string</code> এভাবে সব ঐচ্ছিক করে লিখে ফেলেন। কিন্তু এতে ভুল করে একই সাথে <code>isLoading: true</code> আবার <code>errorMessage: &quot;সমস্যা&quot;</code> থাকা অদ্ভুত অবজেক্ট তৈরি হয়ে যেতে পারে! এর চেয়ে অনেক পরিষ্কার উপায় হলো প্রতিটি অবস্থার জন্য আলাদা অবজেক্ট রেখে তাদের সবাইকে একটি সাধারণ <code>status</code> প্রপার্টি দিয়ে ইউনিয়নে যুক্ত করা—একেই বলে ডিসক্রিমিনেটেড ইউনিয়ন (<code>Discriminated Union</code>)।</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">reader-states.ts</span>
+    <button class="copy-button" type="button" data-copy="code-72" aria-label="কোড কপি করুন: reader-states.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-72"><span class="code-line"><span class="lc"><span class="tok-keyword">type</span> ReaderState =</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;idle&quot;</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;loading&quot;</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;ready&quot;</span>; title: <span class="tok-keyword">string</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;error&quot;</span>; message: <span class="tok-keyword">string</span> };</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">const</span> ready: ReaderState = { status: <span class="tok-string">&quot;ready&quot;</span>, title: <span class="tok-string">&quot;ভিত্তি&quot;</span> };</span></span><span class="code-line"><span class="lc">console.log(ready.status, ready.title);</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">if</span> (<span class="tok-keyword">false</span>) {</span></span><span class="code-line"><span class="lc">  <span class="tok-comment">// @ts-expect-error: status যখন &quot;ready&quot;, তখন title থাকা বাধ্যতামূলক!</span></span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">const</span> invalid: ReaderState = { status: <span class="tok-string">&quot;ready&quot;</span> };</span></span><span class="code-line"><span class="lc">  console.log(invalid);</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div><p class="code-caption">status ট্যাগ দিয়ে প্রতিটি অবস্থার নিজস্ব ডেটা বাধ্যতামূলক করা।</p>
+<p>দেখুন কী চমৎকার! এখন <code>status: &quot;ready&quot;</code> হলে <code>title</code> থাকতেই হবে, আবার <code>status: &quot;loading&quot;</code> হলে ভুল করেও সেখানে <code>title</code> বা <code>message</code> থাকবে না। অসম্ভব স্টেট তৈরি হওয়ার পথই বন্ধ হয়ে গেল!</p></div>
+    </section>
+<section class="lesson-section" id="states-exhaustive-switch" aria-labelledby="states-exhaustive-switch-title">
+      <div class="section-heading"><span class="num">02</span><h2 id="states-exhaustive-switch-title">Exhaustive Switch: ভবিষ্যতে নতুন অপশন যোগ করলেও যেন ভুল না হয়</h2></div>
+      <div class="prose"><p><code>ReaderState</code>-এর ওপর আমরা যখন <code>switch (state.status)</code> চালাই, তখন প্রতিটি <code>case</code>-এর ভেতর TypeScript স্বয়ংক্রিয়ভাবে জানে কোন প্রপার্টিটি পাওয়া যাবে (যেমন <code>&quot;ready&quot;</code> কেসে <code>state.title</code>, আর <code>&quot;error&quot;</code> কেসে <code>state.message</code>)। আর সবগুলো কেস শেষে <code>default:</code> ব্লকে আমরা যদি <code>assertNever(state)</code> নামের ছোট্ট একটি হেল্পার কল করে রাখি, তবে ভবিষ্যতে কেউ নতুন আরেকটি স্টেট (যেমন <code>&quot;cancelled&quot;</code>) যোগ করে এই <code>switch</code>-এ তার কেস লিখতে ভুলে গেলেই কম্পাইলার সাথে সাথে লাল দাগ দিয়ে মনে করিয়ে দেবে!</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">exhaustive-reader-message.ts</span>
+    <button class="copy-button" type="button" data-copy="code-73" aria-label="কোড কপি করুন: exhaustive-reader-message.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-73"><span class="code-line"><span class="lc"><span class="tok-keyword">type</span> ReaderState =</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;idle&quot;</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;loading&quot;</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;ready&quot;</span>; title: <span class="tok-keyword">string</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;error&quot;</span>; message: <span class="tok-keyword">string</span> };</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-comment">// সব কেস হ্যান্ডেল করা হলে এখানে কেবল never পৌঁছাতে পারে</span></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> assertNever(value: <span class="tok-keyword">never</span>): <span class="tok-keyword">never</span> {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&quot;অপ্রত্যাশিত state: &quot;</span> + JSON.stringify(value));</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> readerMessage(state: ReaderState): <span class="tok-keyword">string</span> {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">switch</span> (state.status) {</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&quot;idle&quot;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> <span class="tok-string">&quot;পড়ার জন্য একটি অধ্যায় নির্বাচন করুন&quot;</span>;</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&quot;loading&quot;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> <span class="tok-string">&quot;অধ্যায়টি লোড হচ্ছে...&quot;</span>;</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&quot;ready&quot;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> <span class="tok-string">&quot;এখন পড়ুন: &quot;</span> + state.title;</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&quot;error&quot;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> <span class="tok-string">&quot;সমস্যা হয়েছে: &quot;</span> + state.message;</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">default</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> assertNever(state);</span></span><span class="code-line"><span class="lc">  }</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">console.log(readerMessage({ status: <span class="tok-string">&quot;ready&quot;</span>, title: <span class="tok-string">&quot;ভিত্তি&quot;</span> }));</span></span></code></pre>
+</div><p class="code-caption">switch এবং assertNever দিয়ে সবগুলো স্টেট কভার করার নিশ্চয়তা।</p></div>
+    </section>
+<section class="lesson-section" id="states-explicit-transitions" aria-labelledby="states-explicit-transitions-title">
+      <div class="section-heading"><span class="num">03</span><h2 id="states-explicit-transitions-title">এক স্টেট থেকে অন্য স্টেটে যাওয়ার নিয়ম (State Transitions)</h2></div>
+      <div class="prose"><p>স্টেটের পাশাপাশি অ্যাপে কী কী ঘটনা (<code>ReaderEvent</code>) ঘটতে পারে, সেটিও আমরা আরেকটি ডিসক্রিমিনেটেড ইউনিয়ন দিয়ে সাজাতে পারি। যেমন <code>&quot;start&quot;</code> ইভেন্ট ঘটলে স্টেট হবে <code>&quot;loading&quot;</code>, আর <code>&quot;loaded&quot;</code> ইভেন্ট কেবল তখনই গ্রহণ করা হবে যখন বর্তমান স্টেট <code>&quot;loading&quot;</code> অবস্থায় আছে। এভাবে স্টেট পরিবর্তনের ফাংশন লিখলে অ্যাপের লজিক কখনোই এলোমেলো হয় না।</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">reader-transition.ts</span>
+    <button class="copy-button" type="button" data-copy="code-74" aria-label="কোড কপি করুন: reader-transition.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-74"><span class="code-line"><span class="lc"><span class="tok-keyword">type</span> ReaderState =</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;idle&quot;</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;loading&quot;</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;ready&quot;</span>; title: <span class="tok-keyword">string</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;error&quot;</span>; message: <span class="tok-keyword">string</span> };</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">type</span> ReaderEvent =</span></span><span class="code-line"><span class="lc">  | { <span class="tok-keyword">type</span>: <span class="tok-string">&quot;start&quot;</span> }</span></span><span class="code-line"><span class="lc">  | { <span class="tok-keyword">type</span>: <span class="tok-string">&quot;loaded&quot;</span>; title: <span class="tok-keyword">string</span> }</span></span><span class="code-line"><span class="lc">  | { <span class="tok-keyword">type</span>: <span class="tok-string">&quot;failed&quot;</span>; message: <span class="tok-keyword">string</span> };</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> assertNever(value: <span class="tok-keyword">never</span>): <span class="tok-keyword">never</span> {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&quot;অপ্রত্যাশিত event: &quot;</span> + JSON.stringify(value));</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> transition(state: ReaderState, event: ReaderEvent): ReaderState {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">switch</span> (event.<span class="tok-keyword">type</span>) {</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&quot;start&quot;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> { status: <span class="tok-string">&quot;loading&quot;</span> };</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&quot;loaded&quot;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">if</span> (state.status !== <span class="tok-string">&quot;loading&quot;</span>) <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&quot;আগে লোড শুরু হতে হবে&quot;</span>);</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> { status: <span class="tok-string">&quot;ready&quot;</span>, title: event.title };</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&quot;failed&quot;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">if</span> (state.status !== <span class="tok-string">&quot;loading&quot;</span>) <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&quot;চলমান কোনো লোড পাওয়া যায়নি&quot;</span>);</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> { status: <span class="tok-string">&quot;error&quot;</span>, message: event.message };</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">default</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> assertNever(event);</span></span><span class="code-line"><span class="lc">  }</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">const</span> loading = transition({ status: <span class="tok-string">&quot;idle&quot;</span> }, { <span class="tok-keyword">type</span>: <span class="tok-string">&quot;start&quot;</span> });</span></span><span class="code-line"><span class="lc">console.log(transition(loading, { <span class="tok-keyword">type</span>: <span class="tok-string">&quot;loaded&quot;</span>, title: <span class="tok-string">&quot;ভিত্তি&quot;</span> }));</span></span></code></pre>
+</div><p class="code-caption">বর্তমান State এবং Event পরীক্ষা করে নিরাপদে নতুন State তৈরি করা।</p></div>
+    </section>
+<section class="lesson-section" id="states-validation-boundaries" aria-labelledby="states-validation-boundaries-title">
+      <div class="section-heading"><span class="num">04</span><h2 id="states-validation-boundaries-title">সার্ভার থেকে আসা ডেটা সরাসরি State ধরে নেবেন না</h2></div>
+      <div class="prose"><p>ডিসক্রিমিনেটেড ইউনিয়ন আমাদের নিজেদের কোডের ভেতর অসাধারণ নিরাপত্তা দেয়। কিন্তু সার্ভার থেকে JSON ডেটা আসলে শুধু <code>as ReaderState</code> লিখে দেবেন না; রানটাইমে চেক করে নিন <code>status</code> এবং তার সাথে দরকারি প্রপার্টিটি সত্যিই আছে কি না, তারপর আপনার অ্যাপের স্টেট তৈরি করুন।</p>
+<ul><li>প্রতিটি স্টেটে একটি সাধারণ লিটারেল প্রপার্টি (যেমন <code>status</code> বা <code>kind</code>) রাখুন।</li><li><code>switch</code>-এর <code>default</code> কেসে <code>assertNever</code> ব্যবহার করে সব কেস কভার করার গ্যারান্টি নিন।</li><li>পুরোনো স্টেট মিউটেট না করে ট্রানজিশন ফাংশন থেকে সবসময় নতুন স্টেট অবজেক্ট রিটার্ন করুন।</li></ul>
+<aside class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M8.5 14a6 6 0 1 1 7 0c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5Z"/></svg><div><span class="callout-title">অসম্ভব স্টেটকে কোডেই অসম্ভব করে তুলুন</span><p>ভালো TypeScript কোডের অন্যতম সেরা কৌশল হলো ডেটার টাইপ এমনভাবে সাজানো, যেন ভুল বা অসংগত ডেটা কোডে লেখাই না যায়! ডিসক্রিমিনেটেড ইউনিয়ন ঠিক এই কাজটিই সবচেয়ে সুন্দরভাবে করে।</p></div></aside></div>
+    </section>
+
+    <section class="takeaways" id="takeaways" aria-labelledby="takeaways-title">
+      <h2 id="takeaways-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v17l-6-4-6 4z"/></svg>মনে রাখার মতো</h2>
+      <ol><li><span class="n">১.</span><span>একটি সাধারণ লিটারেল ট্যাগ (<code>status</code> বা <code>type</code>) ব্যবহার করে প্রতিটি অবস্থার সাথে তার নিজস্ব প্রয়োজনীয় ডেটা বেঁধে দিন।</span></li><li><span class="n">২.</span><span><code>switch</code> স্টেটমেন্টে <code>never</code> হেল্পার (<code>assertNever</code>) ব্যবহার করলে ভবিষ্যতে নতুন অপশন যোগ করার পর কোনো কেস বাদ পড়লে কম্পাইলার সাথে সাথে ধরিয়ে দেয়।</span></li><li><span class="n">৩.</span><span>স্টেটের গঠনের পাশাপাশি কোন স্টেট থেকে কোন স্টেটে যাওয়া বৈধ, তা ট্রানজিশন ফাংশনে স্পষ্টভাবে নিয়ন্ত্রণ করুন।</span></li></ol>
+    </section>
+
+    <section class="exercise" id="exercise" aria-labelledby="exercise-title">
+  <div class="eyebrow-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 6l-4 12"/></svg>এবার আপনার পালা</div>
+  <h2 id="exercise-title">বইয়ের অর্ডারের তিনটি অবস্থা ও বার্তা তৈরি</h2>
+  <div class="prose"><p><code>OrderState</code> নামের একটি Discriminated Union তৈরি করুন যার তিনটি অবস্থা থাকবে: <code>{ status: &quot;pending&quot; }</code>, <code>{ status: &quot;paid&quot;; paymentId: string }</code>, এবং <code>{ status: &quot;failed&quot;; reason: string }</code>। এরপর <code>assertNever</code> এবং <code>switch</code> ব্যবহার করে <code>orderMessage(order: OrderState): string</code> ফাংশনটি সম্পন্ন করুন।</p><div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">practice.ts</span>
+    <button class="copy-button" type="button" data-copy="code-75" aria-label="কোড কপি করুন: practice.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-75"><span class="code-line"><span class="lc"><span class="tok-keyword">type</span> OrderState =</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;pending&quot;</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;paid&quot;</span>; paymentId: <span class="tok-keyword">string</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;failed&quot;</span>; reason: <span class="tok-keyword">string</span> };</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> assertNever(value: <span class="tok-keyword">never</span>): <span class="tok-keyword">never</span> {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&quot;অপ্রত্যাশিত অর্ডার: &quot;</span> + JSON.stringify(value));</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> orderMessage(order: OrderState): <span class="tok-keyword">string</span> {</span></span><span class="code-line"><span class="lc">  <span class="tok-comment">// এখানে switch (order.status) লিখে তিনটি কেস এবং default: assertNever হ্যান্ডেল করুন</span></span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">return</span> <span class="tok-string">&quot;&quot;</span>;</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">console.log(orderMessage({ status: <span class="tok-string">&quot;paid&quot;</span>, paymentId: <span class="tok-string">&quot;pay-101&quot;</span> }));</span></span><span class="code-line"><span class="lc">console.log(orderMessage({ status: <span class="tok-string">&quot;failed&quot;</span>, reason: <span class="tok-string">&quot;সংযোগ সমস্যা&quot;</span> }));</span></span></code></pre>
+</div></div>
+  <details class="solution">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>সমাধান দেখুন</summary>
+    <div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">solution.ts</span>
+    <button class="copy-button" type="button" data-copy="code-76" aria-label="কোড কপি করুন: solution.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-76"><span class="code-line"><span class="lc"><span class="tok-keyword">type</span> OrderState =</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;pending&quot;</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;paid&quot;</span>; paymentId: <span class="tok-keyword">string</span> }</span></span><span class="code-line"><span class="lc">  | { status: <span class="tok-string">&quot;failed&quot;</span>; reason: <span class="tok-keyword">string</span> };</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> assertNever(value: <span class="tok-keyword">never</span>): <span class="tok-keyword">never</span> {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">throw</span> <span class="tok-keyword">new</span> Error(<span class="tok-string">&quot;অপ্রত্যাশিত অর্ডার: &quot;</span> + JSON.stringify(value));</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">function</span> orderMessage(order: OrderState): <span class="tok-keyword">string</span> {</span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">switch</span> (order.status) {</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&quot;pending&quot;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> <span class="tok-string">&quot;অর্ডারটি অপেক্ষায় আছে&quot;</span>;</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&quot;paid&quot;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> <span class="tok-string">&quot;পেমেন্ট সম্পন্ন: &quot;</span> + order.paymentId;</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">case</span> <span class="tok-string">&quot;failed&quot;</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> <span class="tok-string">&quot;পেমেন্ট ব্যর্থ: &quot;</span> + order.reason;</span></span><span class="code-line"><span class="lc">    <span class="tok-keyword">default</span>:</span></span><span class="code-line"><span class="lc">      <span class="tok-keyword">return</span> assertNever(order);</span></span><span class="code-line"><span class="lc">  }</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc">console.log(orderMessage({ status: <span class="tok-string">&quot;paid&quot;</span>, paymentId: <span class="tok-string">&quot;pay-101&quot;</span> }));</span></span><span class="code-line"><span class="lc">console.log(orderMessage({ status: <span class="tok-string">&quot;failed&quot;</span>, reason: <span class="tok-string">&quot;সংযোগ সমস্যা&quot;</span> }));</span></span></code></pre>
+</div>
+    <div class="prose"><p><code>order.status</code> চেক করার সাথে সাথে <code>&quot;paid&quot;</code> কেসে <code>order.paymentId</code> এবং <code>&quot;failed&quot;</code> কেসে <code>order.reason</code> নিরাপদে পাওয়া গেছে। আর তিনটি কেসই কভার হওয়ায় <code>default</code> শাখায় <code>order</code>-এর টাইপ <code>never</code> হয়ে <code>assertNever</code> সন্তুষ্ট হয়েছে।</p></div>
+  </details>
+  <a class="playground-link" href="https://www.typescriptlang.org/play/" target="_blank" rel="noopener noreferrer">Playground-এ লিখুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+</section>
+    <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+  <div class="eyebrow-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>এক মিনিটের যাচাই</div>
+  <h2 id="quiz-title">নিজেকে যাচাই করুন</h2>
+  <p class="quiz-question"><code>OrderState</code>-এ ভবিষ্যতে নতুন <code>{ status: &quot;cancelled&quot; }</code> যোগ করার পর <code>switch</code>-এ তার <code>case</code> না লিখলে <code>assertNever(order)</code> কেন কম্পাইল এরর দেয়?</p>
+  <ol class="quiz-options">
+    <li><span class="letter">ক</span><span>নতুন স্টেট রানটাইমে নিজে থেকে মুছে যায় বলে</span></li><li><span class="letter">খ</span><span>আগের কেসগুলোর পর <code>&quot;cancelled&quot;</code> বাকি থেকে যায়, তাই <code>default</code>-এ <code>order</code>-এর টাইপ আর <code>never</code> থাকে না</span></li><li><span class="letter">গ</span><span>নতুন অপশন যোগ করলে পুরো ইউনিয়ন <code>any</code> হয়ে যায় বলে</span></li><li><span class="letter">ঘ</span><span><code>switch</code> সবসময় কেবল প্রথম কেসটিই চালায় বলে</span></li>
+  </ol>
+  <details class="quiz-answer">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>সঠিক উত্তর দেখুন</summary>
+    <p class="correct">সঠিক উত্তর: আগের কেসগুলোর পর <code>&quot;cancelled&quot;</code> বাকি থেকে যায়, তাই <code>default</code>-এ <code>order</code>-এর টাইপ আর <code>never</code> থাকে না</p>
+    <p>সবগুলো সম্ভাব্য কেস হ্যান্ডেল করা শেষ হলেই কেবল <code>default</code> ব্লকে ভ্যারিয়েবলটির টাইপ <code>never</code> হয়। <code>&quot;cancelled&quot;</code> কেস না লিখলে সেটি <code>default</code>-এ চলে আসে এবং <code>never</code> প্যারামিটারে <code>{ status: &quot;cancelled&quot; }</code> পাস হতে গিয়ে টাইপ এরর দেয়।</p>
+  </details>
+</section>
+
+    <section class="references" aria-labelledby="references-title">
+      <h2 id="references-title">আরও গভীরে পড়তে</h2>
+      <ul><li><a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions" target="_blank" rel="noopener noreferrer">TypeScript Handbook: Discriminated Unions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking" target="_blank" rel="noopener noreferrer">TypeScript Handbook: Exhaustiveness Checking <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch" target="_blank" rel="noopener noreferrer">MDN: switch statement <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul>
+    </section>
+
+    <nav class="lesson-nav" aria-label="পাঠের নেভিগেশন">
+      <a href="../../lesson/structural-typing/" rel="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span><span class="dir">আগের পাঠ</span><span class="ttl">Structural Typing ও Variance</span></span></a>
+      <a class="next" href="../../lesson/generics-fundamentals/" rel="next"><span><span class="dir">পরের পাঠ</span><span class="ttl">Generic-এর মূল ধারণা</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+
+    <footer class="article-foot">
+      <span>শেখা হোক নিজের ভাষায়। · <a href="../../privacy/">গোপনীয়তা নীতি</a> · <a href="../../about/">বইয়ের তথ্য</a></span>
+      <a href="#main">উপরে ফিরুন ↑</a>
+    </footer>
+  </article>
+    </div>
+    <aside class="page-rail" aria-label="এই পাতায়">
+      <h2>এই পাতায়</h2>
+      <ul><li><a href="#states-correlated-data">অগোছালো Optional প্রপার্টি বাদ দিয়ে পরিষ্কার State তৈরি</a></li><li><a href="#states-exhaustive-switch">Exhaustive Switch: ভবিষ্যতে নতুন অপশন যোগ করলেও যেন ভুল না হয়</a></li><li><a href="#states-explicit-transitions">এক স্টেট থেকে অন্য স্টেটে যাওয়ার নিয়ম (State Transitions)</a></li><li><a href="#states-validation-boundaries">সার্ভার থেকে আসা ডেটা সরাসরি State ধরে নেবেন না</a></li><li><a href="#takeaways">মনে রাখার মতো</a></li><li><a href="#exercise">হাতে-কলমে অনুশীলন</a></li><li><a href="#quiz">নিজেকে যাচাই করুন</a></li></ul>
+    </aside>
+  </div>
+</main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <div>
+        <span class="footer-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="footer-tag">শুরু থেকে দক্ষতার পথে · সংস্করণ 1.0.1</span>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="ফুটার লিংক">
+      <a href="../../lessons/">সব পাঠ</a>
+      <a href="../../search/">খুঁজুন</a>
+      <a href="../../about/">বই ও প্রকাশক</a>
+      <a href="../../privacy/">গোপনীয়তা নীতি</a>
+      <a href="../../terms/">ব্যবহারের শর্ত</a>
+      <a href="../../licenses/">লাইসেন্স</a>
+      <a href="https://github.com/Mamun-Miah/Typescript-Bangla-Book" target="_blank" rel="noopener noreferrer">সোর্স কোড</a>
+    </nav>
+    <div class="footer-app">
+      <div class="footer-app-copy">
+        <span class="footer-app-kicker">ANDROID APP</span>
+        <span class="footer-app-title">বইটি এখন অ্যাপেও</span>
+        <span class="footer-app-sub">Google Play থেকে ডাউনলোড করে অফলাইনে পড়ুন।</span>
+      </div>
+      <div class="footer-app-actions">
+        <a class="play-link" href="https://play.google.com/store/apps/details?id=com.typescriptbangla.book" target="_blank" rel="noopener noreferrer" aria-label="Google Play থেকে TypeScript বাংলা অ্যাপ ডাউনলোড করুন">
+          <span class="play-icon" aria-hidden="true"><span></span></span>
+          <span class="play-link-copy"><span class="play-link-kicker">GET IT ON</span><span class="play-link-title">Google Play</span></span>
+        </a>
+        <a class="footer-qr" href="https://play.google.com/store/apps/details?id=com.typescriptbangla.book" target="_blank" rel="noopener noreferrer" aria-label="QR স্ক্যান করে Google Play থেকে অ্যাপ ডাউনলোড করুন">
+          <img src="../../assets/images/play-store-qr.svg" width="96" height="96" alt="Google Play থেকে TypeScript বাংলা অ্যাপ ডাউনলোডের QR কোড" loading="lazy">
+          <span><strong>QR স্ক্যান করুন</strong><span>মোবাইল ক্যামেরা দিয়ে স্ক্যান করে অ্যাপ ইনস্টল করুন</span></span>
+        </a>
+      </div>
+    </div>
+    <p class="footer-note">
+      <span>© <span data-year>২০২৬</span> Mamun Miah · স্বতন্ত্র শিক্ষামূলক প্রকল্প</span>
+      <span>Microsoft বা TypeScript টিমের অফিসিয়াল প্রকাশনা নয়।</span>
+    </p>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-label="বইয়ের ভেতরে খুঁজুন">
+  <div class="search-dialog-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input id="search-dialog-input" type="search" placeholder="পাঠ, বিষয় বা কোড খুঁজুন…" autocomplete="off" spellcheck="false" aria-label="পাঠ খুঁজুন">
+    <button class="search-dialog-close" type="button" data-search-close>বন্ধ করুন</button>
+  </div>
+  <div class="search-dialog-body">
+    <p class="search-tip" id="search-dialog-tip">বাংলা বা ইংরেজি শব্দ লিখুন। <kbd>Ctrl</kbd> + <kbd>K</kbd> দিয়েও সার্চ খুলতে পারেন।</p>
+    <ul class="search-results" id="search-dialog-results"></ul>
+  </div>
+</dialog>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){try{var t=localStorage.getItem('tsb-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var r=localStorage.getItem('tsb-reading');if(r==='large'||r==='xlarge')document.documentElement.dataset.reading=r;}catch(e){}})();</script>
+  <title>tsconfig ও আধুনিক Tooling — টাইপ ইঞ্জিনিয়ারিং | TypeScript বাংলা</title>
+  <meta name="description" content="আপনার প্রজেক্ট ব্রাউজারে চলবে নাকি Node.js-এ—সেই অনুযায়ী সঠিক কম্পাইলার সেটিংস বেছে নিন।">
+  <meta name="author" content="Mamun Miah">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="keywords" content="tsconfig ও আধুনিক Tooling, মধ্যবর্তী, টাইপ ইঞ্জিনিয়ারিং, TypeScript বাংলা, `strict`, `target`, `lib` এবং `noEmit` অপশনগুলোর প্রত্যেকের আলাদা কাজ কী তা পরিষ্কারভাবে বোঝা।, Bundler (যেমন Vite/Next.js/Expo) এবং সরাসরি Node.js প্রজেক্টের জন্য সঠিক `module` ও `moduleResolution` বেছে নেওয়া।">
+  <link rel="canonical" href="https://typescript-bangla-book.mamundev.com/lesson/tsconfig-tooling/">
+  <link rel="alternate" hreflang="bn" href="https://typescript-bangla-book.mamundev.com/lesson/tsconfig-tooling/">
+  <link rel="alternate" hreflang="x-default" href="https://typescript-bangla-book.mamundev.com/lesson/tsconfig-tooling/">
+  <meta name="theme-color" content="#FAFBF8">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TypeScript বাংলা">
+  <meta property="og:locale" content="bn_BD">
+  <meta property="og:title" content="tsconfig ও আধুনিক Tooling — টাইপ ইঞ্জিনিয়ারিং | TypeScript বাংলা">
+  <meta property="og:description" content="আপনার প্রজেক্ট ব্রাউজারে চলবে নাকি Node.js-এ—সেই অনুযায়ী সঠিক কম্পাইলার সেটিংস বেছে নিন।">
+  <meta property="og:url" content="https://typescript-bangla-book.mamundev.com/lesson/tsconfig-tooling/">
+  <meta property="og:image" content="https://typescript-bangla-book.mamundev.com/assets/images/og-cover.jpg">
+  <meta property="og:image:alt" content="TypeScript বাংলা — শুরু থেকে দক্ষতার পথে">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="tsconfig ও আধুনিক Tooling — টাইপ ইঞ্জিনিয়ারিং | TypeScript বাংলা">
+  <meta name="twitter:description" content="আপনার প্রজেক্ট ব্রাউজারে চলবে নাকি Node.js-এ—সেই অনুযায়ী সঠিক কম্পাইলার সেটিংস বেছে নিন।">
+  <meta name="twitter:image" content="https://typescript-bangla-book.mamundev.com/assets/images/og-cover.jpg">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/images/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../../assets/images/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <meta name="tsb-base" content="../../">
+  <meta name="tsb-search-index" content="../../search-index.json">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"tsconfig ও আধুনিক Tooling","description":"আপনার প্রজেক্ট ব্রাউজারে চলবে নাকি Node.js-এ—সেই অনুযায়ী সঠিক কম্পাইলার সেটিংস বেছে নিন।","inLanguage":"bn","learningResourceType":"Lesson","educationalLevel":"মধ্যবর্তী","timeRequired":"PT32M","url":"https://typescript-bangla-book.mamundev.com/lesson/tsconfig-tooling/","mainEntityOfPage":"https://typescript-bangla-book.mamundev.com/lesson/tsconfig-tooling/","dateModified":"2026-12-12","author":{"@type":"Person","name":"Mamun Miah"},"publisher":{"@type":"Person","name":"Mamun Miah"},"isPartOf":{"@type":"Book","name":"TypeScript বাংলা","url":"https://typescript-bangla-book.mamundev.com/"},"teaches":["`strict`, `target`, `lib` এবং `noEmit` অপশনগুলোর প্রত্যেকের আলাদা কাজ কী তা পরিষ্কারভাবে বোঝা।","Bundler (যেমন Vite/Next.js/Expo) এবং সরাসরি Node.js প্রজেক্টের জন্য সঠিক `module` ও `moduleResolution` বেছে নেওয়া।","`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` এবং বড় প্রজেক্টে `composite` Project References ব্যবহার করা।"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"প্রথম পাতা","item":"https://typescript-bangla-book.mamundev.com/"},{"@type":"ListItem","position":2,"name":"সব পাঠ","item":"https://typescript-bangla-book.mamundev.com/lessons/"},{"@type":"ListItem","position":3,"name":"tsconfig ও আধুনিক Tooling","item":"https://typescript-bangla-book.mamundev.com/lesson/tsconfig-tooling/"}]}</script>
+</head>
+<body class="page-lesson">
+  <a class="skip-link" href="#main">মূল কন্টেন্টে যান</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span class="brand-copy">
+        <span class="brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="প্রধান মেনু"><a href="../../">বইয়ের শুরু</a><a href="../../lessons/" aria-current="page">সব পাঠ</a><a href="../../about/">পরিচিতি</a><a href="../../privacy/">গোপনীয়তা</a></nav>
+    <div class="header-tools">
+      <button class="icon-button" type="button" data-search-open aria-label="বইয়ের ভেতরে খুঁজুন" title="খুঁজুন ( / )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="ডার্ক মোড চালু করুন" title="ডার্ক মোড" aria-pressed="false"><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+      <button class="icon-button" type="button" data-reading-toggle aria-label="লেখার আকার বদলান" title="লেখার আকার"><span class="font-icon" aria-hidden="true">Aa</span></button>
+      <button class="icon-button menu-button" type="button" data-menu-toggle aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+  <main id="main">
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="lesson-shell">
+    <aside class="book-sidebar" aria-label="বইয়ের সূচিপত্র"><div class="sidebar-brand">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span>
+        <span class="sidebar-brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="sidebar-brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+  </div>
+  <button class="sidebar-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>পাঠ খুঁজুন…</span><kbd>/</kbd></button>
+  <div class="sidebar-label">সূচিপত্র <span>৪০টি পাঠ</span></div>
+  <ul class="chapter-nav">
+    <li>
+        <details open>
+          <summary><span class="pnum">01</span><span class="ptitle">শুরু করা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typescript-introduction/"><span class="n">01</span><span>TypeScript পরিচিতি</span></a></li><li><a href="../../lesson/development-setup/"><span class="n">02</span><span>কাজের পরিবেশ তৈরি ও প্রথম প্রোগ্রাম</span></a></li><li><a href="../../lesson/javascript-foundations/"><span class="n">03</span><span>JavaScript-এর জরুরি ভিত্তি</span></a></li><li><a href="../../lesson/primitive-types/"><span class="n">04</span><span>মৌলিক টাইপ (Primitives) ও ইনফারেন্স</span></a></li><li><a href="../../lesson/arrays-tuples/"><span class="n">05</span><span>Array ও Tuple</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">02</span><span class="ptitle">টাইপের ভাষা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/objects-interfaces/"><span class="n">06</span><span>Object ও Interface</span></a></li><li><a href="../../lesson/aliases-unions/"><span class="n">07</span><span>Type Alias, Union ও Intersection</span></a></li><li><a href="../../lesson/literals-enums/"><span class="n">08</span><span>Literal Types, as const ও Enum</span></a></li><li><a href="../../lesson/null-unknown-never/"><span class="n">09</span><span>null, unknown, any ও never</span></a></li><li><a href="../../lesson/narrowing-guards/"><span class="n">10</span><span>Narrowing ও Type Guard</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">03</span><span class="ptitle">ফাংশন ও মডেলিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typed-functions/"><span class="n">11</span><span>টাইপ-নিরাপদ ফাংশন (Typed Functions)</span></a></li><li><a href="../../lesson/function-overloads/"><span class="n">12</span><span>Function Overloads ও Call Signatures</span></a></li><li><a href="../../lesson/classes-oop/"><span class="n">13</span><span>Class ও Object-Oriented Design</span></a></li><li><a href="../../lesson/structural-typing/"><span class="n">14</span><span>Structural Typing ও Variance</span></a></li><li><a href="../../lesson/discriminated-unions/"><span class="n">15</span><span>Discriminated Union ও State Modeling</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">04</span><span class="ptitle">জেনেরিকের শক্তি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/generics-fundamentals/"><span class="n">16</span><span>Generic-এর মূল ধারণা</span></a></li><li><a href="../../lesson/generic-constraints/"><span class="n">17</span><span>Generic Constraint ও সূক্ষ্ম Inference</span></a></li><li><a href="../../lesson/keyof-typeof/"><span class="n">18</span><span>keyof, typeof ও Indexed Access Type</span></a></li><li><a href="../../lesson/mapped-utility-types/"><span class="n">19</span><span>Mapped Type ও Built-in Utility Types</span></a></li><li><a href="../../lesson/conditional-infer/"><span class="n">20</span><span>Conditional Type ও infer</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details open>
+          <summary><span class="pnum">05</span><span class="ptitle">টাইপ ইঞ্জিনিয়ারিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/template-literal-types/"><span class="n">21</span><span>Template Literal Type ও Key Remapping</span></a></li><li><a href="../../lesson/advanced-type-patterns/"><span class="n">22</span><span>Recursive Type ও Branded Type</span></a></li><li><a href="../../lesson/modules-declarations/"><span class="n">23</span><span>Module ও Declaration File (.d.ts)</span></a></li><li><a href="../../lesson/tsconfig-tooling/" aria-current="page"><span class="n">24</span><span>tsconfig ও আধুনিক Tooling</span></a></li><li><a href="../../lesson/library-authoring/"><span class="n">25</span><span>টাইপ-নিরাপদ Library ও Package Design</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">06</span><span class="ptitle">রানটাইম ও ডেটা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/promises-async/"><span class="n">26</span><span>Promise ও async/await</span></a></li><li><a href="../../lesson/errors-result/"><span class="n">27</span><span>Error Handling ও Result Pattern</span></a></li><li><a href="../../lesson/runtime-validation/"><span class="n">28</span><span>Runtime Validation ও Data Parsing</span></a></li><li><a href="../../lesson/typed-api-client/"><span class="n">29</span><span>টাইপ-নিরাপদ API Client তৈরি</span></a></li><li><a href="../../lesson/collections-immutability/"><span class="n">30</span><span>Collection ও Immutability</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">07</span><span class="ptitle">প্রোডাকশন প্রস্তুতি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/react-typescript/"><span class="n">31</span><span>React ও TypeScript</span></a></li><li><a href="../../lesson/node-typescript/"><span class="n">32</span><span>Node.js ও TypeScript</span></a></li><li><a href="../../lesson/testing-types/"><span class="n">33</span><span>Runtime Test ও Type Test</span></a></li><li><a href="../../lesson/migration-debugging/"><span class="n">34</span><span>Migration ও Type Error Debugging</span></a></li><li><a href="../../lesson/performance-security/"><span class="n">35</span><span>Performance ও Security</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">08</span><span class="ptitle">প্রজেক্ট ও পরের ধাপ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/project-task-manager/"><span class="n">36</span><span>প্রজেক্ট: Typed Task Manager</span></a></li><li><a href="../../lesson/project-rest-api/"><span class="n">37</span><span>প্রজেক্ট: Validated REST API</span></a></li><li><a href="../../lesson/project-typed-library/"><span class="n">38</span><span>প্রজেক্ট: নিজের Typed Library</span></a></li><li><a href="../../lesson/expert-patterns/"><span class="n">39</span><span>Expert Pattern ও Code Review</span></a></li><li><a href="../../lesson/roadmap-reference/"><span class="n">40</span><span>শেখার রোডম্যাপ ও Quick Reference</span></a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+  <div class="sidebar-footer">পড়ুন। লিখুন। বুঝুন। <a href="../../lessons/">সব পাঠ এক পাতায়</a>।</div></aside>
+    <div>
+      <details class="mobile-toc"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>সূচিপত্র ও অন্য পাঠ</summary><div class="toc-panel"><div class="sidebar-brand">
+    <a class="brand" href="../../" aria-label="TypeScript বাংলা — প্রথম পাতা">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <span>
+        <span class="sidebar-brand-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="sidebar-brand-sub">শুরু থেকে দক্ষতার পথে</span>
+      </span>
+    </a>
+  </div>
+  <button class="sidebar-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>পাঠ খুঁজুন…</span><kbd>/</kbd></button>
+  <div class="sidebar-label">সূচিপত্র <span>৪০টি পাঠ</span></div>
+  <ul class="chapter-nav">
+    <li>
+        <details open>
+          <summary><span class="pnum">01</span><span class="ptitle">শুরু করা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typescript-introduction/"><span class="n">01</span><span>TypeScript পরিচিতি</span></a></li><li><a href="../../lesson/development-setup/"><span class="n">02</span><span>কাজের পরিবেশ তৈরি ও প্রথম প্রোগ্রাম</span></a></li><li><a href="../../lesson/javascript-foundations/"><span class="n">03</span><span>JavaScript-এর জরুরি ভিত্তি</span></a></li><li><a href="../../lesson/primitive-types/"><span class="n">04</span><span>মৌলিক টাইপ (Primitives) ও ইনফারেন্স</span></a></li><li><a href="../../lesson/arrays-tuples/"><span class="n">05</span><span>Array ও Tuple</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">02</span><span class="ptitle">টাইপের ভাষা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/objects-interfaces/"><span class="n">06</span><span>Object ও Interface</span></a></li><li><a href="../../lesson/aliases-unions/"><span class="n">07</span><span>Type Alias, Union ও Intersection</span></a></li><li><a href="../../lesson/literals-enums/"><span class="n">08</span><span>Literal Types, as const ও Enum</span></a></li><li><a href="../../lesson/null-unknown-never/"><span class="n">09</span><span>null, unknown, any ও never</span></a></li><li><a href="../../lesson/narrowing-guards/"><span class="n">10</span><span>Narrowing ও Type Guard</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">03</span><span class="ptitle">ফাংশন ও মডেলিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/typed-functions/"><span class="n">11</span><span>টাইপ-নিরাপদ ফাংশন (Typed Functions)</span></a></li><li><a href="../../lesson/function-overloads/"><span class="n">12</span><span>Function Overloads ও Call Signatures</span></a></li><li><a href="../../lesson/classes-oop/"><span class="n">13</span><span>Class ও Object-Oriented Design</span></a></li><li><a href="../../lesson/structural-typing/"><span class="n">14</span><span>Structural Typing ও Variance</span></a></li><li><a href="../../lesson/discriminated-unions/"><span class="n">15</span><span>Discriminated Union ও State Modeling</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">04</span><span class="ptitle">জেনেরিকের শক্তি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/generics-fundamentals/"><span class="n">16</span><span>Generic-এর মূল ধারণা</span></a></li><li><a href="../../lesson/generic-constraints/"><span class="n">17</span><span>Generic Constraint ও সূক্ষ্ম Inference</span></a></li><li><a href="../../lesson/keyof-typeof/"><span class="n">18</span><span>keyof, typeof ও Indexed Access Type</span></a></li><li><a href="../../lesson/mapped-utility-types/"><span class="n">19</span><span>Mapped Type ও Built-in Utility Types</span></a></li><li><a href="../../lesson/conditional-infer/"><span class="n">20</span><span>Conditional Type ও infer</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details open>
+          <summary><span class="pnum">05</span><span class="ptitle">টাইপ ইঞ্জিনিয়ারিং</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/template-literal-types/"><span class="n">21</span><span>Template Literal Type ও Key Remapping</span></a></li><li><a href="../../lesson/advanced-type-patterns/"><span class="n">22</span><span>Recursive Type ও Branded Type</span></a></li><li><a href="../../lesson/modules-declarations/"><span class="n">23</span><span>Module ও Declaration File (.d.ts)</span></a></li><li><a href="../../lesson/tsconfig-tooling/" aria-current="page"><span class="n">24</span><span>tsconfig ও আধুনিক Tooling</span></a></li><li><a href="../../lesson/library-authoring/"><span class="n">25</span><span>টাইপ-নিরাপদ Library ও Package Design</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">06</span><span class="ptitle">রানটাইম ও ডেটা</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/promises-async/"><span class="n">26</span><span>Promise ও async/await</span></a></li><li><a href="../../lesson/errors-result/"><span class="n">27</span><span>Error Handling ও Result Pattern</span></a></li><li><a href="../../lesson/runtime-validation/"><span class="n">28</span><span>Runtime Validation ও Data Parsing</span></a></li><li><a href="../../lesson/typed-api-client/"><span class="n">29</span><span>টাইপ-নিরাপদ API Client তৈরি</span></a></li><li><a href="../../lesson/collections-immutability/"><span class="n">30</span><span>Collection ও Immutability</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">07</span><span class="ptitle">প্রোডাকশন প্রস্তুতি</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/react-typescript/"><span class="n">31</span><span>React ও TypeScript</span></a></li><li><a href="../../lesson/node-typescript/"><span class="n">32</span><span>Node.js ও TypeScript</span></a></li><li><a href="../../lesson/testing-types/"><span class="n">33</span><span>Runtime Test ও Type Test</span></a></li><li><a href="../../lesson/migration-debugging/"><span class="n">34</span><span>Migration ও Type Error Debugging</span></a></li><li><a href="../../lesson/performance-security/"><span class="n">35</span><span>Performance ও Security</span></a></li>
+          </ul>
+        </details>
+      </li><li>
+        <details>
+          <summary><span class="pnum">08</span><span class="ptitle">প্রজেক্ট ও পরের ধাপ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></summary>
+          <ul>
+            <li><a href="../../lesson/project-task-manager/"><span class="n">36</span><span>প্রজেক্ট: Typed Task Manager</span></a></li><li><a href="../../lesson/project-rest-api/"><span class="n">37</span><span>প্রজেক্ট: Validated REST API</span></a></li><li><a href="../../lesson/project-typed-library/"><span class="n">38</span><span>প্রজেক্ট: নিজের Typed Library</span></a></li><li><a href="../../lesson/expert-patterns/"><span class="n">39</span><span>Expert Pattern ও Code Review</span></a></li><li><a href="../../lesson/roadmap-reference/"><span class="n">40</span><span>শেখার রোডম্যাপ ও Quick Reference</span></a></li>
+          </ul>
+        </details>
+      </li>
+  </ul>
+  <div class="sidebar-footer">পড়ুন। লিখুন। বুঝুন। <a href="../../lessons/">সব পাঠ এক পাতায়</a>।</div></div></details>
+      <article class="article" data-article>
+    <div class="breadcrumb">
+      <a href="../../">বই</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+      <a href="../../lessons/">টাইপ ইঞ্জিনিয়ারিং</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+      <span aria-current="page">পাঠ ২৪</span>
+    </div>
+    <header class="lesson-hero">
+      <span class="lesson-level"><span class="dot"></span>মধ্যবর্তী<span class="sep">/</span><span class="part-label">পর্ব ০৫ · টাইপ ইঞ্জিনিয়ারিং</span></span>
+      <h1 class="lesson-title">tsconfig ও আধুনিক Tooling</h1>
+      <p class="lesson-sub">আপনার প্রজেক্ট ব্রাউজারে চলবে নাকি Node.js-এ—সেই অনুযায়ী সঠিক কম্পাইলার সেটিংস বেছে নিন।</p>
+      <div class="lesson-meta">
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>৩২ মিনিট পড়া</span>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></svg>২৪ / ৪০ পাঠ</span>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>টাইপ ইঞ্জিনিয়ারিং</span>
+      </div>
+    </header>
+
+    <aside class="objectives" aria-labelledby="objectives-title">
+      <h2 id="objectives-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>এই পাঠে যা শিখবেন</h2>
+      <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span><code>strict</code>, <code>target</code>, <code>lib</code> এবং <code>noEmit</code> অপশনগুলোর প্রত্যেকের আলাদা কাজ কী তা পরিষ্কারভাবে বোঝা।</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span>Bundler (যেমন Vite/Next.js/Expo) এবং সরাসরি Node.js প্রজেক্টের জন্য সঠিক <code>module</code> ও <code>moduleResolution</code> বেছে নেওয়া।</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span><code>noUncheckedIndexedAccess</code>, <code>exactOptionalPropertyTypes</code> এবং বড় প্রজেক্টে <code>composite</code> Project References ব্যবহার করা।</span></li></ul>
+    </aside>
+
+    <section class="lesson-section" id="tooling-compiler-responsibilities" aria-labelledby="tooling-compiler-responsibilities-title">
+      <div class="section-heading"><span class="num">01</span><h2 id="tooling-compiler-responsibilities-title">`tsconfig.json`-এর মূল অপশনগুলো কোনটি কী কাজ করে?</h2></div>
+      <div class="prose"><p>অনেকেই নতুন প্রজেক্ট শুরু করার সময় অন্য কোনো প্রজেক্ট থেকে অন্ধভাবে <code>tsconfig.json</code> কপি করে নেন। অথচ মাত্র কয়েকটি মূল অপশনের কাজ জানলেই আপনি যেকোনো প্রজেক্টের কনফিগারেশন নিজে পড়ে বুঝতে পারবেন। সহজ কথায়: <code>target</code> ঠিক করে কম্পাইল হওয়া জাভাস্ক্রিপ্ট কোন সংস্করণের সিনট্যাক্স ব্যবহার করবে (যেমন <code>ES2022</code>); <code>lib</code> কম্পাইলারকে জানায় রানটাইমে কোন কোন বিল্ট-ইন API পাওয়া যাবে (যেমন ব্রাউজারে <code>&quot;DOM&quot;</code> থাকলে <code>document</code> বা <code>window</code> চিনবে); আর <code>strict: true</code> একসাথে টাইপস্ক্রিপ্টের সবচেয়ে গুরুত্বপূর্ণ নিরাপত্তা চেকগুলো চালু করে দেয়।</p>
+<p>আধুনিক ফ্রন্টএন্ড বা মোবাইল অ্যাপে (যেমন Vite, Next.js বা Expo) কোড বান্ডল করার কাজটি করে আলাদা বান্ডলার। সেখানে টাইপস্ক্রিপ্টের কাজ কেবল টাইপ চেক করা, কোনো <code>.js</code> ফাইল তৈরি করা নয়—তাই সেখানে আমরা <code>&quot;noEmit&quot;: true</code> এবং <code>&quot;moduleResolution&quot;: &quot;Bundler&quot;</code> ব্যবহার করি।</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">{ }</span>
+    <span class="code-filename">tsconfig.bundler.json</span>
+    <button class="copy-button" type="button" data-copy="code-116" aria-label="কোড কপি করুন: tsconfig.bundler.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-116"><span class="code-line"><span class="lc">{</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;compilerOptions&quot;</span>: {</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;target&quot;</span>: <span class="tok-string">&quot;ES2022&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;lib&quot;</span>: [<span class="tok-string">&quot;ES2022&quot;</span>, <span class="tok-string">&quot;DOM&quot;</span>, <span class="tok-string">&quot;DOM.Iterable&quot;</span>],</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;module&quot;</span>: <span class="tok-string">&quot;ESNext&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;moduleResolution&quot;</span>: <span class="tok-string">&quot;Bundler&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;strict&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;noEmit&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;verbatimModuleSyntax&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;isolatedModules&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;noUncheckedIndexedAccess&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;exactOptionalPropertyTypes&quot;</span>: <span class="tok-keyword">true</span></span></span><span class="code-line"><span class="lc">  },</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;include&quot;</span>: [<span class="tok-string">&quot;src/**/*.ts&quot;</span>]</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div><p class="code-caption">আধুনিক বান্ডলার-ভিত্তিক ব্রাউজার প্রজেক্টের জন্য আদর্শ tsconfig.json।</p>
+<p>একটি গুরুত্বপূর্ণ কথা মনে রাখবেন: <code>lib</code>-এ <code>&quot;DOM&quot;</code> যোগ করলেই Node.js সার্ভারে হঠাৎ <code>window</code> বা <code>document</code> তৈরি হয়ে যাবে না! <code>lib</code> কেবল কম্পাইলারকে টাইপের খবর দেয়; রানটাইমে সেই ফিচার সত্যিই আছে কি না বা পলিফিল (polyfill) লাগবে কি না তা আপনার রানটাইম পরিবেশের ওপর নির্ভর করে।</p></div>
+    </section>
+<section class="lesson-section" id="tooling-module-resolver-pairs" aria-labelledby="tooling-module-resolver-pairs-title">
+      <div class="section-heading"><span class="num">02</span><h2 id="tooling-module-resolver-pairs-title">Bundler বনাম Node.js: সঠিক `moduleResolution` নির্বাচন</h2></div>
+      <div class="prose"><p>আপনার কোড যদি কোনো বান্ডলার ছাড়া সরাসরি Node.js-এ চলে (যেমন ব্যাকএন্ড API বা CLI টুল), তবে <code>&quot;moduleResolution&quot;: &quot;Bundler&quot;</code> ব্যবহার করা ঠিক নয়। কারণ Node.js-এর নিজস্ব মডিউল খোঁজার নিয়ম আলাদা। সরাসরি Node.js প্রজেক্টে <code>&quot;module&quot;: &quot;NodeNext&quot;</code> এবং <code>&quot;moduleResolution&quot;: &quot;NodeNext&quot;</code> একসঙ্গে ব্যবহার করাই আধুনিক নিয়ম।</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">{ }</span>
+    <span class="code-filename">tsconfig.node.json</span>
+    <button class="copy-button" type="button" data-copy="code-117" aria-label="কোড কপি করুন: tsconfig.node.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-117"><span class="code-line"><span class="lc">{</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;compilerOptions&quot;</span>: {</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;target&quot;</span>: <span class="tok-string">&quot;ES2022&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;lib&quot;</span>: [<span class="tok-string">&quot;ES2022&quot;</span>],</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;types&quot;</span>: [<span class="tok-string">&quot;node&quot;</span>],</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;module&quot;</span>: <span class="tok-string">&quot;NodeNext&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;moduleResolution&quot;</span>: <span class="tok-string">&quot;NodeNext&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;strict&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;verbatimModuleSyntax&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;rootDir&quot;</span>: <span class="tok-string">&quot;src&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;outDir&quot;</span>: <span class="tok-string">&quot;dist&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;noEmitOnError&quot;</span>: <span class="tok-keyword">true</span></span></span><span class="code-line"><span class="lc">  },</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;include&quot;</span>: [<span class="tok-string">&quot;src/**/*.ts&quot;</span>]</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div><p class="code-caption">সরাসরি Node.js-এ কম্পাইল ও রান করার প্রজেক্টের জন্য tsconfig.json।</p>
+<p>এখানে <code>&quot;rootDir&quot;: &quot;src&quot;</code> এবং <code>&quot;outDir&quot;: &quot;dist&quot;</code> বলে দিচ্ছে যে <code>src</code> ফোল্ডারের <code>.ts</code> ফাইলগুলো কম্পাইল হয়ে <code>dist</code> ফোল্ডারে <code>.js</code> হিসেবে জমা হবে। আর <code>&quot;noEmitOnError&quot;: true</code> থাকায় কোডে কোনো টাইপ এরর থাকলে ভুল <code>.js</code> ফাইল তৈরি হওয়া বন্ধ থাকবে।</p></div>
+    </section>
+<section class="lesson-section" id="tooling-additional-strict-boundaries" aria-labelledby="tooling-additional-strict-boundaries-title">
+      <div class="section-heading"><span class="num">03</span><h2 id="tooling-additional-strict-boundaries-title">বাড়তি সুরক্ষার দুটি দারুণ ফ্ল্যাগ</h2></div>
+      <div class="prose"><p><code>&quot;strict&quot;: true</code> দিলেও দুটি অত্যন্ত কাজের চেক স্বয়ংক্রিয়ভাবে চালু হয় না। প্রথমটি হলো <code>&quot;noUncheckedIndexedAccess&quot;: true</code>—এটি চালু করলে কোনো অ্যারে বা ডিকশনারি অবজেক্ট থেকে ইনডেক্স দিয়ে মান পড়লে (যেমন <code>visits[&quot;generics&quot;]</code>) টাইপস্ক্রিপ্ট মনে করিয়ে দেবে যে মানটি <code>undefined</code>-ও হতে পারে! আর দ্বিতীয়টি হলো <code>&quot;exactOptionalPropertyTypes&quot;: true</code>, যা অপশনাল প্রপার্টি না পাঠানো এবং প্রপার্টির মান স্পষ্টভাবে <code>undefined</code> পাঠানোর মধ্যকার পার্থক্য কঠোরভাবে পরীক্ষা করে।</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">strict-boundaries.ts</span>
+    <button class="copy-button" type="button" data-copy="code-118" aria-label="কোড কপি করুন: strict-boundaries.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-118"><span class="code-line"><span class="lc"><span class="tok-keyword">type</span> Preferences = { theme?: <span class="tok-string">&quot;light&quot;</span> | <span class="tok-string">&quot;dark&quot;</span> };</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">const</span> preferences: Preferences = {};</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">const</span> visits: Record&lt;<span class="tok-keyword">string</span>, <span class="tok-keyword">number</span>&gt; = { intro: <span class="tok-number">3</span> };</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-comment">// noUncheckedIndexedAccess চালু থাকলে count-এর টাইপ হবে number | undefined</span></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">const</span> count = visits[<span class="tok-string">&quot;generics&quot;</span>];</span></span><span class="code-line"><span class="lc"><span class="tok-keyword">if</span> (count !== <span class="tok-keyword">undefined</span>) {</span></span><span class="code-line"><span class="lc">  console.log(count.toFixed(<span class="tok-number">0</span>));</span></span><span class="code-line"><span class="lc">}</span></span><span class="code-line"><span class="lc">console.log(preferences.theme ?? <span class="tok-string">&quot;light&quot;</span>);</span></span><span class="code-line"><span class="lc"></span></span><span class="code-line"><span class="lc"><span class="tok-keyword">if</span> (<span class="tok-keyword">false</span>) {</span></span><span class="code-line"><span class="lc">  <span class="tok-comment">// @ts-expect-error exactOptionalPropertyTypes চালু থাকলে স্পষ্ট undefined দেওয়া যাবে না</span></span></span><span class="code-line"><span class="lc">  <span class="tok-keyword">const</span> invalid: Preferences = { theme: <span class="tok-keyword">undefined</span> };</span></span><span class="code-line"><span class="lc">  console.log(invalid);</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div><p class="code-caption">noUncheckedIndexedAccess এবং exactOptionalPropertyTypes চালু থাকলে যেভাবে নিরাপদ কোড লিখতে হয়।</p>
+<p>যদি সত্যিই কোনো অপশনাল প্রপার্টিতে স্পষ্টভাবে <code>undefined</code> পাঠানোর অনুমতি দিতে চান, তবে টাইপ ঘোষণার সময় <code>theme?: &quot;light&quot; | &quot;dark&quot; | undefined</code> লিখে দিলেই হবে।</p></div>
+    </section>
+<section class="lesson-section" id="tooling-verification-workflow" aria-labelledby="tooling-verification-workflow-title">
+      <div class="section-heading"><span class="num">04</span><h2 id="tooling-verification-workflow-title">কম্পাইলার ডায়াগনস্টিকস ও সমস্যার কারণ খুঁজে বের করা</h2></div>
+      <div class="prose"><p>অনেক সময় বান্ডলারে অ্যাপ রান হয়ে গেলেও ভেতরে টাইপের ভুল থেকে যায়, কারণ অনেক দ্রুতগতির বান্ডলার শুধু টাইপ মুছে জাভাস্ক্রিপ্ট বানায়, পূর্ণ টাইপ চেক করে না। তাই সব সময় আলাদাভাবে <code>tsc --noEmit</code> চালিয়ে টাইপ পরীক্ষা করা উচিত। কখনো যদি বুঝতে না পারেন কোন ফাইলগুলো প্রজেক্টে যুক্ত হয়েছে বা কোনো ইমপোর্ট কেন কাজ করছে না, তবে নিচের কমান্ডগুলো দারুণ কাজে আসে।</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">&gt;_</span>
+    <span class="code-filename">typecheck.sh</span>
+    <button class="copy-button" type="button" data-copy="code-119" aria-label="কোড কপি করুন: typecheck.sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-119"><span class="code-line"><span class="lc">bunx tsc -p tsconfig.bundler.json --noEmit</span></span><span class="code-line"><span class="lc">bunx tsc -p tsconfig.bundler.json --showConfig</span></span><span class="code-line"><span class="lc">bunx tsc -p tsconfig.bundler.json --traceResolution</span></span></code></pre>
+</div><p class="code-caption">টাইপ চেকিং, চূড়ান্ত কনফিগ দেখা এবং মডিউল রেজোলিউশন ডিবাগ করার কমান্ড।</p>
+<aside class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M8.5 14a6 6 0 1 1 7 0c-.9.7-1.5 1.6-1.5 2.5h-4c0-.9-.6-1.8-1.5-2.5Z"/></svg><div><span class="callout-title"><code>paths</code> অ্যালিয়াস কিন্তু রানটাইম পাথ বদলায় না</span><p><code>tsconfig.json</code>-এ <code>paths</code> (যেমন <code>@/*</code>) যোগ করলে কোড এডিটর ও টাইপস্ক্রিপ্ট ফাইলটি খুঁজে পায় ঠিকই, কিন্তু <code>tsc</code> কম্পাইল করার সময় <code>.js</code> ফাইলে ওই <code>@/...</code> পাথটি পরিবর্তন করে দেয় না। তাই বান্ডলার বা রানটাইমেও সেই পাথ অ্যালিয়াসের সাপোর্ট থাকতে হবে।</p></div></aside></div>
+    </section>
+<section class="lesson-section" id="tooling-composite-project-references" aria-labelledby="tooling-composite-project-references-title">
+      <div class="section-heading"><span class="num">05</span><h2 id="tooling-composite-project-references-title">বড় প্রজেক্টে Project References ও Incremental Build</h2></div>
+      <div class="prose"><p>মনোরেপো (monorepo) বা বড় প্রজেক্টে যেখানে একাধিক প্যাকেজ একে অপরের ওপর নির্ভর করে (যেমন <code>book-core</code> এবং <code>reader-cli</code>), সেখানে পুরো প্রজেক্ট বারবার প্রথম থেকে কম্পাইল করা সময়সাপেক্ষ। এজন্য টাইপস্ক্রিপ্টে আছে Project References। যে প্রজেক্টটিকে অন্য প্রজেক্ট ব্যবহার করবে, তার <code>tsconfig.json</code>-এ <code>&quot;composite&quot;: true</code> এবং <code>&quot;declaration&quot;: true</code> চালু রাখতে হয়।</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">{ }</span>
+    <span class="code-filename">book-core/tsconfig.json</span>
+    <button class="copy-button" type="button" data-copy="code-120" aria-label="কোড কপি করুন: book-core/tsconfig.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-120"><span class="code-line"><span class="lc">{</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;compilerOptions&quot;</span>: {</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;target&quot;</span>: <span class="tok-string">&quot;ES2022&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;module&quot;</span>: <span class="tok-string">&quot;NodeNext&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;moduleResolution&quot;</span>: <span class="tok-string">&quot;NodeNext&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;strict&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;composite&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;declaration&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;rootDir&quot;</span>: <span class="tok-string">&quot;src&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;outDir&quot;</span>: <span class="tok-string">&quot;dist&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;tsBuildInfoFile&quot;</span>: <span class="tok-string">&quot;dist/book-core.tsbuildinfo&quot;</span></span></span><span class="code-line"><span class="lc">  },</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;include&quot;</span>: [<span class="tok-string">&quot;src/**/*.ts&quot;</span>]</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div><p class="code-caption">মূল লাইব্রেরি প্যাকেজে composite এবং declaration চালু করা।</p>
+<p>এরপর যে প্যাকেজটি <code>book-core</code>-কে ব্যবহার করবে (যেমন <code>reader-cli</code>), তার কনফিগে <code>&quot;references&quot;: [{ &quot;path&quot;: &quot;../book-core&quot; }]</code> যোগ করে দিলেই টাইপস্ক্রিপ্ট দুই প্রজেক্টের নির্ভরতার সম্পর্ক বুঝে নেয়।</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">{ }</span>
+    <span class="code-filename">reader-cli/tsconfig.json</span>
+    <button class="copy-button" type="button" data-copy="code-121" aria-label="কোড কপি করুন: reader-cli/tsconfig.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-121"><span class="code-line"><span class="lc">{</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;compilerOptions&quot;</span>: {</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;target&quot;</span>: <span class="tok-string">&quot;ES2022&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;module&quot;</span>: <span class="tok-string">&quot;NodeNext&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;moduleResolution&quot;</span>: <span class="tok-string">&quot;NodeNext&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;strict&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;composite&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;declaration&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;rootDir&quot;</span>: <span class="tok-string">&quot;src&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;outDir&quot;</span>: <span class="tok-string">&quot;dist&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;tsBuildInfoFile&quot;</span>: <span class="tok-string">&quot;dist/reader-cli.tsbuildinfo&quot;</span></span></span><span class="code-line"><span class="lc">  },</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;include&quot;</span>: [<span class="tok-string">&quot;src/**/*.ts&quot;</span>],</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;references&quot;</span>: [{ <span class="tok-string">&quot;path&quot;</span>: <span class="tok-string">&quot;../book-core&quot;</span> }]</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div><p class="code-caption">নির্ভরশীল প্যাকেজে references ব্যবহার করে মূল প্যাকেজকে যুক্ত করা।</p>
+<div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">&gt;_</span>
+    <span class="code-filename">build-references.sh</span>
+    <button class="copy-button" type="button" data-copy="code-122" aria-label="কোড কপি করুন: build-references.sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-122"><span class="code-line"><span class="lc">npm exec -- tsc -b reader-cli --verbose</span></span><span class="code-line"><span class="lc">npm exec -- tsc -p reader-cli</span></span><span class="code-line"><span class="lc">npm exec -- tsc -b reader-cli --dry --verbose</span></span></code></pre>
+</div><p class="code-caption">tsc -b (build mode) দিয়ে স্বয়ংক্রিয়ভাবে সঠিক ক্রমে সব প্রজেক্ট বিল্ড করা।</p>
+<p>এখানে <code>tsc -b</code> (build mode) চালালে টাইপস্ক্রিপ্ট আগে দেখে <code>book-core</code>-এ কোনো পরিবর্তন হয়েছে কি না—হলে আগে সেটিকে বিল্ড করে, তারপর <code>reader-cli</code> বিল্ড করে। আর কোনো পরিবর্তন না থাকলে <code>.tsbuildinfo</code> ক্যাশ ফাইল দেখে মুহূর্তের মধ্যেই কাজ শেষ করে ফেলে!</p></div>
+    </section>
+
+    <section class="takeaways" id="takeaways" aria-labelledby="takeaways-title">
+      <h2 id="takeaways-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v17l-6-4-6 4z"/></svg>মনে রাখার মতো</h2>
+      <ol><li><span class="n">১.</span><span>বান্ডলার প্রজেক্টে <code>&quot;moduleResolution&quot;: &quot;Bundler&quot;</code> ও <code>&quot;noEmit&quot;: true</code>, আর সরাসরি Node.js প্রজেক্টে <code>&quot;NodeNext&quot;</code> জোড়া ব্যবহার করুন।</span></li><li><span class="n">২.</span><span><code>noUncheckedIndexedAccess</code> চালু করলে অ্যারে বা অবজেক্ট ইনডেক্সিং থেকে আসা অপ্রত্যাশিত <code>undefined</code> বাগ সহজেই ধরা পড়ে।</span></li><li><span class="n">৩.</span><span>বড় প্রজেক্টে <code>&quot;composite&quot;: true</code> এবং <code>tsc -b</code> ব্যবহার করলে নির্ভরশীল প্যাকেজগুলো সঠিক ক্রমে ও দ্রুত বিল্ড হয়।</span></li></ol>
+    </section>
+
+    <section class="exercise" id="exercise" aria-labelledby="exercise-title">
+  <div class="eyebrow-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 6l-4 12"/></svg>এবার আপনার পালা</div>
+  <h2 id="exercise-title">বান্ডলার প্রজেক্টের জন্য নিরাপদ <code>tsconfig.json</code> তৈরি করুন</h2>
+  <div class="prose"><p>ব্রাউজার ও বান্ডলারভিত্তিক একটি প্রজেক্টের জন্য এমন একটি <code>tsconfig.json</code> লিখুন যা কোনো জাভাস্ক্রিপ্ট ফাইল তৈরি করবে না (<code>noEmit</code>), <code>strict</code> চেকিং চালু রাখবে, টাইপ ইমপোর্ট স্পষ্ট রাখবে (<code>verbatimModuleSyntax</code>), এবং ইনডেক্স ও অপশনাল প্রপার্টির ক্ষেত্রে বাড়তি সতর্কতা (<code>noUncheckedIndexedAccess</code> ও <code>exactOptionalPropertyTypes</code>) নিশ্চিত করবে।</p><div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">practice.ts</span>
+    <button class="copy-button" type="button" data-copy="code-123" aria-label="কোড কপি করুন: practice.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-123"><span class="code-line"><span class="lc">{</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;compilerOptions&quot;</span>: {</span></span><span class="code-line"><span class="lc">    <span class="tok-comment">// TODO: প্রয়োজনীয় compilerOptions যোগ করুন</span></span></span><span class="code-line"><span class="lc">  },</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;include&quot;</span>: [<span class="tok-string">&quot;src/**/*.ts&quot;</span>]</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div></div>
+  <details class="solution">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>সমাধান দেখুন</summary>
+    <div class="code-block">
+  <div class="code-head">
+    <span class="lang-badge">TS</span>
+    <span class="code-filename">solution.ts</span>
+    <button class="copy-button" type="button" data-copy="code-124" aria-label="কোড কপি করুন: solution.ts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span class="js-copy-label">কপি</span></button>
+  </div>
+  <pre><code id="code-124"><span class="code-line"><span class="lc">{</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;compilerOptions&quot;</span>: {</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;target&quot;</span>: <span class="tok-string">&quot;ES2022&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;lib&quot;</span>: [<span class="tok-string">&quot;ES2022&quot;</span>, <span class="tok-string">&quot;DOM&quot;</span>],</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;module&quot;</span>: <span class="tok-string">&quot;ESNext&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;moduleResolution&quot;</span>: <span class="tok-string">&quot;Bundler&quot;</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;strict&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;noEmit&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;verbatimModuleSyntax&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;isolatedModules&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;noUncheckedIndexedAccess&quot;</span>: <span class="tok-keyword">true</span>,</span></span><span class="code-line"><span class="lc">    <span class="tok-string">&quot;exactOptionalPropertyTypes&quot;</span>: <span class="tok-keyword">true</span></span></span><span class="code-line"><span class="lc">  },</span></span><span class="code-line"><span class="lc">  <span class="tok-string">&quot;include&quot;</span>: [<span class="tok-string">&quot;src/**/*.ts&quot;</span>]</span></span><span class="code-line"><span class="lc">}</span></span></code></pre>
+</div>
+    <div class="prose"><p>এখানে বান্ডলার পরিবেশের জন্য <code>&quot;module&quot;: &quot;ESNext&quot;</code> ও <code>&quot;moduleResolution&quot;: &quot;Bundler&quot;</code> রাখা হয়েছে, <code>&quot;noEmit&quot;: true</code> দিয়ে ফাইল তৈরি বন্ধ রাখা হয়েছে এবং কঠোর টাইপ নিরাপত্তার ফ্ল্যাগগুলো সক্রিয় করা হয়েছে।</p></div>
+  </details>
+  <a class="playground-link" href="https://www.typescriptlang.org/play/" target="_blank" rel="noopener noreferrer">Playground-এ লিখুন <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+</section>
+    <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+  <div class="eyebrow-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>এক মিনিটের যাচাই</div>
+  <h2 id="quiz-title">নিজেকে যাচাই করুন</h2>
+  <p class="quiz-question">কোনো বান্ডলার ছাড়া সরাসরি আধুনিক Node.js-এ চালানোর প্রজেক্টে কোন সেটিংস জোড়াটি সবচেয়ে উপযুক্ত?</p>
+  <ol class="quiz-options">
+    <li><span class="letter">ক</span><span><code>&quot;module&quot;: &quot;ESNext&quot;</code>, <code>&quot;moduleResolution&quot;: &quot;Classic&quot;</code></span></li><li><span class="letter">খ</span><span><code>&quot;module&quot;: &quot;CommonJS&quot;</code>, <code>&quot;moduleResolution&quot;: &quot;Bundler&quot;</code></span></li><li><span class="letter">গ</span><span><code>&quot;module&quot;: &quot;NodeNext&quot;</code>, <code>&quot;moduleResolution&quot;: &quot;NodeNext&quot;</code></span></li><li><span class="letter">ঘ</span><span><code>&quot;module&quot;: &quot;AMD&quot;</code>, <code>&quot;moduleResolution&quot;: &quot;NodeNext&quot;</code></span></li>
+  </ol>
+  <details class="quiz-answer">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>সঠিক উত্তর দেখুন</summary>
+    <p class="correct">সঠিক উত্তর: <code>&quot;module&quot;: &quot;NodeNext&quot;</code>, <code>&quot;moduleResolution&quot;: &quot;NodeNext&quot;</code></p>
+    <p><code>NodeNext</code> জোড়াটি Node.js-এর আসল ES Module এবং CommonJS রেজোলিউশন নিয়ম হুবহু অনুসরণ করে।</p>
+  </details>
+</section>
+
+    <section class="references" aria-labelledby="references-title">
+      <h2 id="references-title">আরও গভীরে পড়তে</h2>
+      <ul><li><a href="https://www.typescriptlang.org/tsconfig/" target="_blank" rel="noopener noreferrer">TypeScript TSConfig Reference <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/modules/guides/choosing-compiler-options.html" target="_blank" rel="noopener noreferrer">TypeScript: Choosing Compiler Options <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/modules/reference.html#paths" target="_blank" rel="noopener noreferrer">TypeScript Modules Reference: Paths <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.typescriptlang.org/docs/handbook/project-references.html" target="_blank" rel="noopener noreferrer">TypeScript Handbook: Project References <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.typescriptlang.org/tsconfig/incremental.html" target="_blank" rel="noopener noreferrer">TypeScript TSConfig: Incremental <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.typescriptlang.org/tsconfig/tsBuildInfoFile.html" target="_blank" rel="noopener noreferrer">TypeScript TSConfig: Build Info File <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul>
+    </section>
+
+    <nav class="lesson-nav" aria-label="পাঠের নেভিগেশন">
+      <a href="../../lesson/modules-declarations/" rel="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span><span class="dir">আগের পাঠ</span><span class="ttl">Module ও Declaration File (.d.ts)</span></span></a>
+      <a class="next" href="../../lesson/library-authoring/" rel="next"><span><span class="dir">পরের পাঠ</span><span class="ttl">টাইপ-নিরাপদ Library ও Package Design</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+
+    <footer class="article-foot">
+      <span>শেখা হোক নিজের ভাষায়। · <a href="../../privacy/">গোপনীয়তা নীতি</a> · <a href="../../about/">বইয়ের তথ্য</a></span>
+      <a href="#main">উপরে ফিরুন ↑</a>
+    </footer>
+  </article>
+    </div>
+    <aside class="page-rail" aria-label="এই পাতায়">
+      <h2>এই পাতায়</h2>
+      <ul><li><a href="#tooling-compiler-responsibilities">`tsconfig.json`-এর মূল অপশনগুলো কোনটি কী কাজ করে?</a></li><li><a href="#tooling-module-resolver-pairs">Bundler বনাম Node.js: সঠিক `moduleResolution` নির্বাচন</a></li><li><a href="#tooling-additional-strict-boundaries">বাড়তি সুরক্ষার দুটি দারুণ ফ্ল্যাগ</a></li><li><a href="#tooling-verification-workflow">কম্পাইলার ডায়াগনস্টিকস ও সমস্যার কারণ খুঁজে বের করা</a></li><li><a href="#tooling-composite-project-references">বড় প্রজেক্টে Project References ও Incremental Build</a></li><li><a href="#takeaways">মনে রাখার মতো</a></li><li><a href="#exercise">হাতে-কলমে অনুশীলন</a></li><li><a href="#quiz">নিজেকে যাচাই করুন</a></li></ul>
+    </aside>
+  </div>
+</main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">ts.</span>
+      <div>
+        <span class="footer-title">TypeScript <span class="bn">বাংলা</span></span>
+        <span class="footer-tag">শুরু থেকে দক্ষতার পথে · সংস্করণ 1.0.1</span>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="ফুটার লিংক">
+      <a href="../../lessons/">সব পাঠ</a>
+      <a href="../../search/">খুঁজুন</a>
+      <a href="../../about/">বই ও প্রকাশক</a>
+      <a href="../../privacy/">গোপনীয়তা নীতি</a>
+      <a href="../../terms/">ব্যবহারের শর্ত</a>
+      <a href="../../licenses/">লাইসেন্স</a>
+      <a href="https://github.com/Mamun-Miah/Typescript-Bangla-Book" target="_blank" rel="noopener noreferrer">সোর্স কোড</a>
+    </nav>
+    <div class="footer-app">
+      <div class="footer-app-copy">
+        <span class="footer-app-kicker">ANDROID APP</span>
+        <span class="footer-app-title">বইটি এখন অ্যাপেও</span>
+        <span class="footer-app-sub">Google Play থেকে ডাউনলোড করে অফলাইনে পড়ুন।</span>
+      </div>
+      <div class="footer-app-actions">
+        <a class="play-link" href="https://play.google.com/store/apps/details?id=com.typescriptbangla.book" target="_blank" rel="noopener noreferrer" aria-label="Google Play থেকে TypeScript বাংলা অ্যাপ ডাউনলোড করুন">
+          <span class="play-icon" aria-hidden="true"><span></span></span>
+          <span class="play-link-copy"><span class="play-link-kicker">GET IT ON</span><span class="play-link-title">Google Play</span></span>
+        </a>
+        <a class="footer-qr" href="https://play.google.com/store/apps/details?id=com.typescriptbangla.book" target="_blank" rel="noopener noreferrer" aria-label="QR স্ক্যান করে Google Play থেকে অ্যাপ ডাউনলোড করুন">
+          <img src="../../assets/images/play-store-qr.svg" width="96" height="96" alt="Google Play থেকে TypeScript বাংলা অ্যাপ ডাউনলোডের QR কোড" loading="lazy">
+          <span><strong>QR স্ক্যান করুন</strong><span>মোবাইল ক্যামেরা দিয়ে স্ক্যান করে অ্যাপ ইনস্টল করুন</span></span>
+        </a>
+      </div>
+    </div>
+    <p class="footer-note">
+      <span>© <span data-year>২০২৬</span> Mamun Miah · স্বতন্ত্র শিক্ষামূলক প্রকল্প</span>
+      <span>Microsoft বা TypeScript টিমের অফিসিয়াল প্রকাশনা নয়।</span>
+    </p>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-label="বইয়ের ভেতরে খুঁজুন">
+  <div class="search-dialog-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input id="search-dialog-input" type="search" placeholder="পাঠ, বিষয় বা কোড খুঁজুন…" autocomplete="off" spellcheck="false" aria-label="পাঠ খুঁজুন">
+    <button class="search-dialog-close" type="button" data-search-close>বন্ধ করুন</button>
+  </div>
+  <div class="search-dialog-body">
+    <p class="search-tip" id="search-dialog-tip">বাংলা বা ইংরেজি শব্দ লিখুন। <kbd>Ctrl</kbd> + <kbd>K</kbd> দিয়েও সার্চ খুলতে পারেন।</p>
+    <ul class="search-results" id="search-dialog-results"></ul>
+  </div>
+</dialog>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://typescript-bangla-book.mamundev.com/sitemap.xml
