@@ -49,6 +49,10 @@ domain, edit `CNAME`; for a project site without a custom domain, delete it.
 Edit the HTML/CSS/JS directly; it is the source of truth. Each lesson is
 `lesson/<slug>/index.html`, and shared assets live in `assets/`.
 
+Asset links carry a cache-busting `?v=` query (currently `1.0.2`). When you
+change `site.css` or `site.js`, bump that query on every page so returning
+visitors do not keep running cached files.
+
 ## License
 
 The book content and code are provided for educational use. Bundled font and
