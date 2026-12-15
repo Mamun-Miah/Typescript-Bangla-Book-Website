@@ -52,27 +52,103 @@
     });
   });
 
+  let readingDialogEl = null;
+
+  function syncReadingOptions(step) {
+    if (!readingDialogEl) return;
+    readingDialogEl.querySelectorAll("[data-reading-step]").forEach((option) => {
+      const active = option.getAttribute("data-reading-step") === step;
+      option.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function buildReadingDialog() {
+    if (readingDialogEl) return readingDialogEl;
+    const options = [
+      { step: "normal", label: readingLabels.normal, sample: "16px" },
+      { step: "large", label: readingLabels.large, sample: "18px" },
+      { step: "xlarge", label: readingLabels.xlarge, sample: "20px" },
+    ];
+    const dialog = document.createElement("dialog");
+    dialog.className = "reading-dialog";
+    dialog.setAttribute("aria-labelledby", "reading-dialog-title");
+    dialog.innerHTML = `
+      <div class="reading-dialog-head">
+        <h2 id="reading-dialog-title">লেখার আকার</h2>
+        <button type="button" class="search-dialog-close" data-reading-close>বন্ধ</button>
+      </div>
+      <div class="reading-dialog-body">
+        <p class="reading-dialog-hint">পাঠের লেখা আপনার সুবিধামতো ছোট বা বড় করে নিন।</p>
+        <div class="reading-options" role="group" aria-labelledby="reading-dialog-title">
+          ${options
+            .map(
+              (option) => `
+            <button type="button" class="reading-option" aria-pressed="false" data-reading-step="${option.step}">
+              <span class="reading-option-sample" aria-hidden="true" style="font-size:${option.sample}">Aa</span>
+              <span class="reading-option-label">${option.label}</span>
+              <span class="reading-option-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+            </button>`,
+            )
+            .join("")}
+        </div>
+      </div>`;
+    document.body.append(dialog);
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.querySelectorAll("[data-reading-close]").forEach((button) => {
+      button.addEventListener("click", () => dialog.close());
+    });
+    dialog.querySelectorAll("[data-reading-step]").forEach((option) => {
+      option.addEventListener("click", () => {
+        const step = option.getAttribute("data-reading-step");
+        store(READING_KEY, step);
+        applyReading(step);
+        dialog.close();
+      });
+    });
+    dialog.addEventListener("close", () => {
+      document.querySelectorAll("[data-reading-toggle]").forEach((button) => {
+        button.setAttribute("aria-expanded", "false");
+      });
+    });
+    readingDialogEl = dialog;
+    return dialog;
+  }
+
+  function openReadingDialog() {
+    const dialog = buildReadingDialog();
+    syncReadingOptions(root.dataset.reading || "normal");
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    document.querySelectorAll("[data-reading-toggle]").forEach((button) => {
+      button.setAttribute("aria-expanded", "true");
+    });
+    const selected = dialog.querySelector('[data-reading-step][aria-pressed="true"]');
+    window.setTimeout(() => { if (selected) selected.focus(); }, 20);
+  }
+
   function applyReading(step) {
     const safe = readingSteps.includes(step) ? step : "normal";
     root.dataset.reading = safe;
     document.querySelectorAll("[data-reading-toggle]").forEach((button) => {
-      const next = readingSteps[(readingSteps.indexOf(safe) + 1) % readingSteps.length];
-      button.setAttribute("aria-label", `লেখার আকার: ${readingLabels[safe]}। ${readingLabels[next]} করতে চাপুন।`);
+      button.setAttribute("aria-label", `লেখার আকার: ${readingLabels[safe]}। পরিবর্তন করতে চাপুন।`);
       button.setAttribute("title", `লেখার আকার: ${readingLabels[safe]}`);
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-expanded", "false");
       const label = button.querySelector(".js-reading-label");
       if (label) label.textContent = readingLabels[safe];
     });
+    syncReadingOptions(safe);
   }
 
   const savedReading = stored(READING_KEY);
   applyReading(savedReading || "normal");
 
   document.querySelectorAll("[data-reading-toggle]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const current = root.dataset.reading || "normal";
-      const next = readingSteps[(readingSteps.indexOf(current) + 1) % readingSteps.length];
-      store(READING_KEY, next);
-      applyReading(next);
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      openReadingDialog();
     });
   });
 
